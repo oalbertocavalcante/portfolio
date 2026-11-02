@@ -45,8 +45,7 @@ export const en = {
     ctaSection: 'contact',
   },
   hero: {
-    outline: 'Hi',
-    eyebrow: 'I am Alberto',
+    eyebrow: 'Alberto Cavalcante',
     title: 'Software\nDeveloper',
     description: 'I turn complex problems into clear, secure and well-crafted software solutions.',
     resumeLabel: 'Download resume',
@@ -174,28 +173,16 @@ export const en = {
       title: 'My experience',
       icon: 'bi:briefcase',
       items: [
-        { period: '2025 - Present', title: 'Software developer', place: 'Company, Brasília' },
-        { period: '2024 - 2025', title: 'Development intern', place: 'Company, Brasília' },
-        {
-          period: '2023 - 2024',
-          title: 'Programming teaching assistant',
-          place: 'University of Brasília',
-        },
-        { period: '2022 - 2023', title: 'Academic projects', place: 'University of Brasília' },
+        { period: '2025 - Present', title: 'Software engineer', place: 'Company, Brasília' },
+        { period: '2023 - 2025', title: 'Software developer', place: 'Company, Brasília' },
       ],
     },
     education: {
       title: 'My education',
       icon: 'bi:mortarboard',
       items: [
-        {
-          period: '2022 - Present',
-          title: 'Computer Science degree',
-          place: 'University of Brasília',
-        },
+        { title: 'Computer Science', place: 'University of Brasília' },
         { period: '2024', title: 'Security certification', place: 'Certification body' },
-        { period: '2023', title: 'Web development course', place: 'Learning platform' },
-        { period: '2021', title: 'High school', place: 'School, Brasília' },
       ],
     },
   },
@@ -221,9 +208,9 @@ export const en = {
     title: 'How can I help?',
     items: [
       {
-        question: 'Are you available for new opportunities?',
+        question: 'What kind of projects do you work on?',
         answer: [
-          'Yes. I am open to job, internship and project opportunities. Use the contact form so we can talk.',
+          'Web applications, APIs, automation and application security, in new systems or systems already in production.',
         ],
       },
       {
@@ -269,8 +256,7 @@ export const en = {
       submit: 'Send message',
       privacyNote: 'Your data is only used to reply to this message.',
       subjects: [
-        { id: 'job', label: 'Job opportunity' },
-        { id: 'internship', label: 'Internship opportunity' },
+        { id: 'job', label: 'Professional opportunity' },
         { id: 'project', label: 'Project or service' },
         { id: 'partnership', label: 'Partnership' },
         { id: 'other', label: 'Something else' },
@@ -309,7 +295,7 @@ export const en = {
       success: 'Message sent successfully! I will get back to you soon.',
       failure: 'The message could not be sent right now. Try again later or reach me on LinkedIn.',
       networkFailure: 'Connection error. Check your internet connection and try again.',
-      topicTemplate: 'Hi! I would like to talk about {topic}.',
+      topicTemplate: 'I would like to talk about {topic}.',
       emailSubject: 'Portfolio contact',
     },
   },

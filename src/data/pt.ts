@@ -45,8 +45,7 @@ export const pt = {
     ctaSection: 'contact',
   },
   hero: {
-    outline: 'Olá',
-    eyebrow: 'Eu sou Alberto',
+    eyebrow: 'Alberto Cavalcante',
     title: 'Desenvolvedor\nde Software',
     description:
       'Transformo problemas complexos em soluções de software claras, seguras e bem construídas.',
@@ -178,32 +177,16 @@ export const pt = {
       title: 'Minha experiência',
       icon: 'bi:briefcase',
       items: [
-        { period: '2025 - Atual', title: 'Desenvolvedor de software', place: 'Empresa, Brasília' },
-        {
-          period: '2024 - 2025',
-          title: 'Estagiário de desenvolvimento',
-          place: 'Empresa, Brasília',
-        },
-        {
-          period: '2023 - 2024',
-          title: 'Monitor de programação',
-          place: 'Universidade de Brasília',
-        },
-        { period: '2022 - 2023', title: 'Projetos acadêmicos', place: 'Universidade de Brasília' },
+        { period: '2025 - Atual', title: 'Engenheiro de software', place: 'Empresa, Brasília' },
+        { period: '2023 - 2025', title: 'Desenvolvedor de software', place: 'Empresa, Brasília' },
       ],
     },
     education: {
       title: 'Minha formação',
       icon: 'bi:mortarboard',
       items: [
-        {
-          period: '2022 - Atual',
-          title: 'Graduação em Computação',
-          place: 'Universidade de Brasília',
-        },
+        { title: 'Computação', place: 'Universidade de Brasília' },
         { period: '2024', title: 'Certificação em segurança', place: 'Instituição certificadora' },
-        { period: '2023', title: 'Curso de desenvolvimento web', place: 'Plataforma de ensino' },
-        { period: '2021', title: 'Ensino médio', place: 'Escola, Brasília' },
       ],
     },
   },
@@ -230,9 +213,9 @@ export const pt = {
     title: 'Como posso ajudar?',
     items: [
       {
-        question: 'Você está disponível para novas oportunidades?',
+        question: 'Em que tipo de projeto você atua?',
         answer: [
-          'Sim. Estou aberto a oportunidades de emprego, estágio e projetos pontuais. Use o formulário de contato para conversarmos.',
+          'Aplicações web, APIs, automação e segurança de aplicações, em sistemas novos ou já em produção.',
         ],
       },
       {
@@ -278,8 +261,7 @@ export const pt = {
       submit: 'Enviar mensagem',
       privacyNote: 'Seus dados são usados apenas para responder a esta mensagem.',
       subjects: [
-        { id: 'job', label: 'Oportunidade de emprego' },
-        { id: 'internship', label: 'Oportunidade de estágio' },
+        { id: 'job', label: 'Oportunidade profissional' },
         { id: 'project', label: 'Projeto ou serviço' },
         { id: 'partnership', label: 'Parceria' },
         { id: 'other', label: 'Outro assunto' },
@@ -319,7 +301,7 @@ export const pt = {
       failure:
         'Não foi possível enviar agora. Tente novamente mais tarde ou fale comigo pelo LinkedIn.',
       networkFailure: 'Falha de conexão. Verifique sua internet e tente novamente.',
-      topicTemplate: 'Olá! Gostaria de conversar sobre {topic}.',
+      topicTemplate: 'Gostaria de conversar sobre {topic}.',
       emailSubject: 'Contato pelo portfólio',
     },
   },

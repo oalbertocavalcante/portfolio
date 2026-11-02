@@ -42,7 +42,7 @@ const labelledBy = columns.map((entry) => `resume-${entry.key}-title`).join(' ')
                 data-reveal={reveal}
                 data-reveal-delay={String(Math.min(index + 3, 9))}
               >
-                <p class="resume-card__period">{item.period}</p>
+                {item.period && <p class="resume-card__period">{item.period}</p>}
                 <h3 class="resume-card__title">{item.title}</h3>
                 <p class="resume-card__place">{item.place}</p>
               </li>

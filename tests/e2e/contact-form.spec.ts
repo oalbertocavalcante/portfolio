@@ -151,7 +151,7 @@ test.describe('formulário de contato', () => {
       'sobrenome',
       'telefone',
     ]);
-    expect(request?.body.assunto).toBe('Oportunidade de emprego');
+    expect(request?.body.assunto).toBe('Oportunidade profissional');
     expect(request?.headers.accept).toBe('application/json');
     await expect(page.locator('[name="nome"]')).toHaveValue('');
 

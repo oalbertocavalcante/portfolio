@@ -22,18 +22,6 @@ const titleLines = hero.title.split('\n');
 ---
 
 <PageSection section="intro" anchor={anchors.intro} labelledBy="hero-title" class="hero">
-  <svg
-    class="hero__outline"
-    viewBox="0 0 1320 300"
-    aria-hidden="true"
-    focusable="false"
-    data-overflow-allowed
-  >
-    <text x="50%" y="50%" text-anchor="middle" data-hero-outline>
-      {hero.outline}
-    </text>
-  </svg>
-
   <div class="container">
     <div class="hero__grid">
       <p class="hero__eyebrow">{hero.eyebrow}</p>
@@ -83,7 +71,6 @@ const titleLines = hero.title.split('\n');
 </PageSection>
 
 <script>
-  import '@/scripts/hero-intro';
   import '@/scripts/stat-counters';
 </script>
 
@@ -109,41 +96,6 @@ const titleLines = hero.title.split('\n');
       transparent
     );
     pointer-events: none;
-  }
-
-  .hero__outline {
-    position: absolute;
-    top: 55%;
-    left: 46%;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    font-family: var(--font-display);
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    animation: hero-pulsate 3s infinite alternate ease-in-out;
-  }
-
-  .hero__outline text {
-    font-size: 240px;
-    text-transform: uppercase;
-    fill: transparent;
-    stroke: var(--color-accent-deep);
-    stroke-width: 1.2;
-    opacity: 0;
-  }
-
-  .hero__outline text.is-drawn {
-    opacity: 0.7;
-    animation: hero-stroke 4s;
-  }
-
-  :global(:root[data-theme='light']) .hero__outline text {
-    stroke: var(--color-accent);
-  }
-
-  :global(:root[data-theme='light']) .hero__outline text.is-drawn {
-    opacity: 0.2;
   }
 
   .hero__grid {
@@ -270,37 +222,6 @@ const titleLines = hero.title.split('\n');
     width: 23%;
   }
 
-  @keyframes hero-pulsate {
-    0%,
-    100% {
-      transform: translate(-50%, -50%) scale(1);
-    }
-
-    50% {
-      transform: translate(-50%, -50%) scale(1.05);
-    }
-  }
-
-  @keyframes hero-stroke {
-    0% {
-      stroke-dashoffset: 25%;
-      stroke-dasharray: 0 50%;
-      stroke-width: 1;
-    }
-
-    100% {
-      stroke-dashoffset: 100%;
-      stroke-dasharray: 100% 0;
-      stroke-width: 1;
-    }
-  }
-
-  @media (min-width: 1400px) and (max-width: 1599.98px) {
-    .hero__outline text {
-      font-size: 260px;
-    }
-  }
-
   @media (max-width: 1399.98px) {
     .hero {
       padding-top: 160px;
@@ -339,15 +260,6 @@ const titleLines = hero.title.split('\n');
   }
 
   @media (max-width: 991.98px) {
-    .hero__outline {
-      top: 40%;
-    }
-
-    .hero__outline text {
-      font-size: 280px;
-      opacity: 0.6;
-    }
-
     .hero__eyebrow {
       font-size: 1.5625rem;
     }
@@ -365,16 +277,6 @@ const titleLines = hero.title.split('\n');
   @media (max-width: 767.98px) {
     .hero {
       padding: 130px 0 80px;
-    }
-
-    .hero__outline {
-      top: 25%;
-      left: 50%;
-    }
-
-    .hero__outline text {
-      font-size: 450px;
-      opacity: 0.8;
     }
 
     .hero__grid {
@@ -413,12 +315,6 @@ const titleLines = hero.title.split('\n');
     .hero__stats {
       gap: 30px 10px;
       margin-top: 40px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero__outline {
-      animation: none;
     }
   }
 </style>

@@ -43,7 +43,6 @@ export interface HeaderContent {
 }
 
 export interface HeroContent {
-  outline: string;
   eyebrow: string;
   title: string;
   description: string;
@@ -131,7 +130,7 @@ export interface ProjectsContent extends SectionIntro {
 }
 
 export interface ResumeEntry {
-  period: string;
+  period?: string;
   title: string;
   place: string;
 }
