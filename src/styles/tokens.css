@@ -90,6 +90,10 @@
   --color-header-sticky: var(--palette-gray-950);
   --color-field: var(--palette-gray-950);
   --color-danger: var(--palette-red-400);
+  --color-statement: var(--palette-gray-800);
+  --color-on-statement: var(--palette-white);
+  --color-on-statement-muted: var(--palette-gray-650);
+  --color-statement-accent: var(--palette-green-200);
 
   --activity-0: #161b22;
   --activity-1: #0e4429;
@@ -130,6 +134,7 @@
   --color-header-sticky: var(--palette-gray-50);
   --color-field: var(--palette-gray-50);
   --color-danger: var(--palette-red-600);
+  --color-statement: var(--palette-gray-900);
 
   --activity-0: #ebedf0;
   --activity-1: #9be9a8;

@@ -5,6 +5,7 @@ export type SectionKey =
   | 'highlights'
   | 'services'
   | 'projects'
+  | 'process'
   | 'resume'
   | 'skills'
   | 'testimonials'
@@ -65,15 +66,28 @@ export interface HighlightItem {
   description: string;
 }
 
-export interface HighlightsContent {
-  eyebrow: string;
-  title: string;
-  items: HighlightItem[];
-}
-
 export interface SectionIntro {
   title: string;
   description?: string;
+}
+
+export interface HighlightsContent extends SectionIntro {
+  items: HighlightItem[];
+}
+
+export interface StatementContent {
+  lead: string;
+  highlight: string;
+  closing: string;
+}
+
+export interface ProcessStep {
+  title: string;
+  description: string;
+}
+
+export interface ProcessContent extends SectionIntro {
+  items: ProcessStep[];
 }
 
 export interface ServiceItem {
@@ -138,7 +152,6 @@ export interface ResumeEntry {
 
 export interface ResumeColumn {
   title: string;
-  icon: IconName;
   items: ResumeEntry[];
 }
 
@@ -178,14 +191,12 @@ export interface FaqItem {
   answer: string[];
 }
 
-export interface FaqContent {
-  eyebrow: string;
-  title: string;
+export interface FaqContent extends SectionIntro {
+  contactLabel: string;
   items: FaqItem[];
 }
 
 export interface CallToActionContent {
-  eyebrow: string;
   title: string;
   contactLabel: string;
   resumeLabel: string;
@@ -274,9 +285,11 @@ export interface SiteContent {
   header: HeaderContent;
   hero: HeroContent;
   stats: StatItem[];
+  statement: StatementContent;
   highlights: HighlightsContent;
   services: ServicesContent;
   projects: ProjectsContent;
+  process: ProcessContent;
   resume: ResumeContent;
   skills: SkillsContent;
   testimonials: TestimonialsContent;

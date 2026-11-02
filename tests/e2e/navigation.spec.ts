@@ -25,6 +25,18 @@ test('menu leva até a seção e marca o link ativo', async ({ page }) => {
     .toBe('projects');
 });
 
+test('menu leva até o método de trabalho nos dois idiomas', async ({ page }) => {
+  await openPage(page, pages.pt);
+  await goToSection(page, 'process');
+  await expect(page).toHaveURL(/#metodo$/);
+  await expect(page.locator('#metodo')).toBeInViewport();
+
+  await openPage(page, pages.en);
+  await goToSection(page, 'process');
+  await expect(page).toHaveURL(/#process$/);
+  await expect(page.locator('#process')).toBeInViewport();
+});
+
 test('menu mobile abre, recebe o foco e fecha com Esc', async ({ page }) => {
   await openPage(page, pages.pt);
   test.skip(await isDesktopNavigation(page), 'menu mobile só existe em telas pequenas');

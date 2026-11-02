@@ -18,6 +18,9 @@ interface Props {
 const { locale, content } = Astro.props;
 const { projects, anchors } = content;
 const headingId = 'projects-title';
+const categoryLabels = new Map(
+  projects.categories.map((category) => [category.id, category.label]),
+);
 
 const items = projects.items.map((item) => {
   const image = media.projects[item.slug];
@@ -34,7 +37,8 @@ const items = projects.items.map((item) => {
     : repository
       ? { href: repository, label: projects.linkLabel, external: true }
       : undefined;
-  return { ...item, image, link };
+  const tags = item.categories.flatMap((id) => categoryLabels.get(id) ?? []);
+  return { ...item, image, link, tags };
 });
 
 const usedCategories = new Set(items.flatMap((item) => item.categories));
@@ -50,42 +54,36 @@ const categories = projects.categories.filter((category) => usedCategories.has(c
     class="projects"
   >
     <div class="container-wide">
-      <SectionHeading
-        id={headingId}
-        title={projects.title}
-        description={projects.description}
-        class="projects__heading"
-      />
+      <SectionHeading id={headingId} title={projects.title} description={projects.description} />
 
       {categories.length > 1 && (
-        <div class="projects__filter">
-          <div
-            class="filter-group"
-            role="group"
-            aria-label={projects.filterLabel}
-            data-project-filter
+        <div
+          class="filter-group"
+          role="group"
+          aria-label={projects.filterLabel}
+          data-project-filter
+        >
+          <button
+            type="button"
+            class="filter-group__button is-active"
+            aria-pressed="true"
+            data-filter="*"
           >
+            {projects.allLabel}
+          </button>
+          {categories.map((category) => (
             <button
               type="button"
-              class="filter-group__button is-active"
-              aria-pressed="true"
-              data-filter="*"
+              class="filter-group__button"
+              aria-pressed="false"
+              data-filter={category.id}
             >
-              {projects.allLabel}
+              {category.label}
             </button>
-            {categories.map((category) => (
-              <button
-                type="button"
-                class="filter-group__button"
-                aria-pressed="false"
-                data-filter={category.id}
-              >
-                {category.label}
-              </button>
-            ))}
-          </div>
+          ))}
         </div>
       )}
+
       <ul class="projects__grid list-reset" data-project-grid>
         {items.map((item) => (
           <li class="project-card" data-project-item data-categories={item.categories.join(' ')}>
@@ -93,11 +91,18 @@ const categories = projects.categories.filter((category) => usedCategories.has(c
               <Image
                 src={item.image}
                 alt={item.imageAlt}
-                widths={[550, 1100]}
-                sizes="(min-width: 1400px) 550px, (min-width: 768px) 40vw, 90vw"
+                widths={[640, 960, 1280]}
+                sizes="(min-width: 1400px) 633px, (min-width: 768px) 46vw, 92vw"
               />
+              {item.tags.length > 0 && (
+                <ul class="project-card__tags list-reset">
+                  {item.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+              )}
             </div>
-            <div class="project-card__content">
+            <div class="project-card__body">
               <h3 class="project-card__title">{item.title}</h3>
               <p class="project-card__summary">{item.summary}</p>
               {item.link && (
@@ -127,39 +132,38 @@ const categories = projects.categories.filter((category) => usedCategories.has(c
 
 <style>
   .projects {
-    padding: var(--space-section) 0 90px;
-  }
-
-  .projects :global(.projects__heading) {
-    margin-bottom: 50px;
-  }
-
-  .projects__filter {
-    text-align: center;
+    padding: var(--space-section) 0;
   }
 
   .filter-group {
-    position: relative;
     display: inline-flex;
     flex-wrap: wrap;
-    justify-content: center;
-    padding: 6px 8px;
-    border-radius: 60px;
-    background-color: var(--color-band-alt);
+    gap: 2px;
+    margin-bottom: 32px;
+    padding: 5px;
+    border: 1px solid var(--color-border);
+    border-radius: 28px;
+    background-color: var(--color-surface);
   }
 
   .filter-group__button {
-    padding: 12px 25px;
+    padding: 11px 20px;
     border-radius: var(--radius-pill);
-    font-size: var(--fs-button);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
     line-height: 1;
     color: var(--color-heading);
     transition:
-      color 0.15s linear,
-      background-color 0.15s linear;
+      color var(--duration-fast),
+      background-color var(--duration-fast);
   }
 
-  .filter-group__button.is-active {
+  .filter-group__button:hover {
+    color: var(--color-accent);
+  }
+
+  .filter-group__button.is-active,
+  .filter-group__button.is-active:hover {
     color: var(--color-on-emphasis);
     background-color: var(--color-accent-emphasis);
   }
@@ -171,21 +175,22 @@ const categories = projects.categories.filter((category) => usedCategories.has(c
   .projects__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 30px;
-    margin-top: 50px;
+    align-items: stretch;
+    gap: clamp(1rem, 0.5rem + 1.5vw, 1.875rem);
   }
 
   .project-card {
     position: relative;
-    padding: 36px 36px 0;
-    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
     background-color: var(--color-surface);
+    transition: border-color var(--duration-fast);
   }
 
-  :global(:root[data-theme='light']) .project-card {
-    background-color: var(--color-canvas-alt);
-    box-shadow: inset 0 0 0 1px var(--color-border);
+  .project-card:hover,
+  .project-card:focus-within {
+    border-color: var(--color-accent);
   }
 
   .project-card:global(.is-filtered-out) {
@@ -193,122 +198,82 @@ const categories = projects.categories.filter((category) => usedCategories.has(c
   }
 
   .project-card__media {
-    text-align: center;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    background-color: var(--color-band-alt);
   }
 
   .project-card__media :global(img) {
     width: 100%;
-    margin-inline: auto;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s var(--ease-standard);
   }
 
-  .project-card__content {
+  .project-card:hover .project-card__media :global(img) {
+    transform: scale(1.025);
+  }
+
+  .project-card__tags {
     position: absolute;
-    right: 0;
-    bottom: 15px;
-    left: 0;
-    width: calc(100% - 40px);
-    margin: 0 auto;
-    padding: 20px 50px 20px 20px;
-    border-radius: 15px;
-    background-image: var(--gradient-emphasis);
-    color: var(--color-on-emphasis);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(15px);
-    transition: all var(--duration-fast);
+    top: 14px;
+    left: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
-  .project-card:hover .project-card__content,
-  .project-card:focus-within .project-card__content {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
+  .project-card__tags li {
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent-emphasis);
+    font-size: 0.8125rem;
+    font-weight: var(--fw-semibold);
+    line-height: 1.3;
+    color: var(--color-on-emphasis);
+  }
+
+  .project-card__body {
+    padding: 24px 60px 26px 26px;
   }
 
   .project-card__title {
-    margin-bottom: 15px;
-    font-size: var(--fs-h3);
-    color: var(--color-on-emphasis);
+    margin-bottom: 8px;
+    font-size: var(--fs-h4);
   }
 
   .project-card__summary {
-    margin-bottom: 0;
+    margin: 0;
+    color: var(--color-text-muted);
   }
 
-  .project-card__content :global(.project-card__icon) {
+  .project-card__body :global(.project-card__icon) {
     position: absolute;
-    top: 50%;
-    right: 25px;
+    right: 24px;
+    bottom: 28px;
     font-size: 20px;
-    color: var(--color-on-emphasis);
-    transform: translateY(-50%);
-    transition: transform 0.5s;
-  }
-
-  .project-card:hover .project-card__content :global(.project-card__icon) {
-    transform: translateY(-50%) rotate(360deg);
+    color: var(--color-accent);
   }
 
   .project-card__link {
     position: absolute;
     inset: 0;
     z-index: 1;
-    border-radius: 15px;
+    border-radius: 20px;
   }
 
-  @media (hover: none) {
-    .project-card__content {
-      opacity: 1;
-      visibility: visible;
-      transform: none;
-    }
-  }
-
-  @media (max-width: 1199.98px) {
-    .projects {
-      padding-bottom: 70px;
-    }
-  }
-
-  @media (max-width: 991.98px) {
-    .projects :global(.projects__heading) {
-      margin-bottom: 40px;
-    }
-
-    .project-card {
-      padding: 25px 15px 0;
-    }
-
-    .project-card__content {
-      width: calc(100% - 30px);
-      padding: 15px 30px 15px 15px;
-    }
-
-    .project-card__title {
-      margin: 0;
-      font-size: 1.5625rem;
-    }
-
-    .project-card__content :global(.project-card__icon) {
-      right: 15px;
-      font-size: 15px;
-    }
+  .project-card__link:focus-visible {
+    outline-offset: -3px;
   }
 
   @media (max-width: 767.98px) {
-    .filter-group {
-      padding: 0 8px;
-      border-radius: 24px;
-    }
-
-    .filter-group__button {
-      padding: 10px 6px;
-      font-size: 0.875rem;
-    }
-
     .projects__grid {
       grid-template-columns: minmax(0, 1fr);
-      margin-top: 40px;
+    }
+
+    .project-card__body {
+      padding: 20px 48px 22px 20px;
     }
   }
 </style>

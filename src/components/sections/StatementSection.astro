@@ -17,9 +17,9 @@ const textId = 'statement-text';
   <div class="container-wide">
     <div class="statement__panel">
       <p class="statement__text" id={textId}>
-        {statement.lead}
+        {`${statement.lead} `}
         <span class="statement__highlight">{statement.highlight}</span>
-        {statement.closing}
+        {` ${statement.closing}`}
       </p>
       <div class="statement__signature">
         <Image

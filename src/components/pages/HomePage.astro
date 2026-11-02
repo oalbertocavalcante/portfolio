@@ -7,11 +7,13 @@ import ContactSection from '@/components/sections/ContactSection.astro';
 import FaqSection from '@/components/sections/FaqSection.astro';
 import HeroSection from '@/components/sections/HeroSection.astro';
 import HighlightsSection from '@/components/sections/HighlightsSection.astro';
+import ProcessSection from '@/components/sections/ProcessSection.astro';
 import ProjectsSection from '@/components/sections/ProjectsSection.astro';
 import ResumeSection from '@/components/sections/ResumeSection.astro';
 import ServicesSection from '@/components/sections/ServicesSection.astro';
 import SkillsSection from '@/components/sections/SkillsSection.astro';
 import StackStrip from '@/components/sections/StackStrip.astro';
+import StatementSection from '@/components/sections/StatementSection.astro';
 import TestimonialsSection from '@/components/sections/TestimonialsSection.astro';
 import { getContent } from '@/data';
 import { getNavigation } from '@/data/sections';
@@ -36,9 +38,11 @@ const navigation = getNavigation(content);
       label={content.skills.stripLabel}
       items={content.skills.groups.flatMap((group) => group.items)}
     />
+    <StatementSection content={content} />
     <HighlightsSection content={content} />
     <ServicesSection content={content} />
     <ProjectsSection locale={locale} content={content} />
+    <ProcessSection content={content} />
     <ResumeSection content={content} />
     <SkillsSection content={content} />
     <TestimonialsSection content={content} />

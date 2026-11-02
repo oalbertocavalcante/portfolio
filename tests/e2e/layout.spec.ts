@@ -32,6 +32,7 @@ for (const [locale, path] of Object.entries(pages)) {
 
           expect(overflow.page, 'a página não pode rolar na horizontal').toBe(false);
           expect(overflow.elements, 'elementos fora da área visível').toEqual([]);
+          await expect(page.locator('.stack-strip__item').first()).toBeVisible();
           expect(problems, 'erros no console ou violações de CSP').toEqual([]);
         });
       }

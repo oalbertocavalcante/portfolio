@@ -19,7 +19,6 @@ const headingId = 'call-to-action-title';
 <section class="call-to-action" aria-labelledby={headingId}>
   <div class="container">
     <div class="call-to-action__card">
-      <p class="call-to-action__eyebrow">{callToAction.eyebrow}</p>
       <h2 class="call-to-action__title" id={headingId}>
         {callToAction.title}
       </h2>
@@ -75,8 +74,8 @@ const headingId = 'call-to-action-title';
     position: relative;
     z-index: 1;
     overflow: hidden;
-    padding: 70px 25px;
-    border-radius: 25px;
+    padding: clamp(3rem, 2rem + 4.5vw, 6.5rem) clamp(1rem, 0.5rem + 2vw, 2rem);
+    border-radius: clamp(1.25rem, 1rem + 1vw, 2rem);
     text-align: center;
     background-color: var(--palette-green-850);
     background-image:
@@ -121,22 +120,12 @@ const headingId = 'call-to-action-title';
     );
   }
 
-  .call-to-action__eyebrow {
-    margin-bottom: 20px;
-    font-size: 0.875rem;
-    font-weight: var(--fw-semibold);
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    color: var(--palette-white);
-  }
-
   .call-to-action__title {
-    max-width: 910px;
+    max-width: 950px;
     margin: 0 auto 35px;
-    font-size: 3.875rem;
-    font-weight: var(--fw-semibold);
-    letter-spacing: -0.02em;
+    font-size: var(--fs-section-title);
     color: var(--palette-white);
+    text-wrap: balance;
   }
 
   .call-to-action__actions {
@@ -208,53 +197,7 @@ const headingId = 'call-to-action-title';
     transform: translateX(0);
   }
 
-  @media (max-width: 1399.98px) {
-    .call-to-action__title {
-      font-size: 3.4375rem;
-    }
-  }
-
-  @media (max-width: 1199.98px) {
-    .call-to-action__title {
-      font-size: 3.125rem;
-    }
-  }
-
-  @media (max-width: 991.98px) {
-    .call-to-action__card {
-      padding: 40px 15px;
-    }
-
-    .call-to-action__title {
-      margin-bottom: 25px;
-      font-size: 2.8125rem;
-    }
-  }
-
-  @media (max-width: 767.98px) {
-    .call-to-action__card {
-      padding: 35px 15px;
-    }
-
-    .call-to-action__eyebrow {
-      margin-bottom: 15px;
-    }
-
-    .call-to-action__title {
-      font-size: 2.1875rem;
-    }
-  }
-
   @media (max-width: 575.98px) {
-    .call-to-action__eyebrow {
-      margin-bottom: 12px;
-      font-size: 0.75rem;
-    }
-
-    .call-to-action__title {
-      font-size: 1.4375rem;
-    }
-
     .call-to-action__actions {
       flex-direction: column;
     }

@@ -1,5 +1,6 @@
 ---
 import PageSection from '@/components/layout/PageSection.astro';
+import ButtonLink from '@/components/ui/ButtonLink.astro';
 import Icon from '@/components/ui/Icon.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import type { SiteContent } from '@/data/types';
@@ -15,15 +16,31 @@ const headingId = 'faq-title';
 
 {faq.items.length > 0 && (
   <PageSection section="faq" anchor={anchors.faq} tone="band" labelledBy={headingId} class="faq">
-    <div class="container">
-      <SectionHeading id={headingId} variant="eyebrow" eyebrow={faq.eyebrow} title={faq.title} />
+    <div class="container-wide faq__grid">
+      <div class="faq__intro">
+        <SectionHeading
+          id={headingId}
+          title={faq.title}
+          description={faq.description}
+          align="start"
+          class="faq__heading"
+        />
+        <ButtonLink
+          href={`#${anchors.contact}`}
+          variant="outline"
+          icon="bi:arrow-right"
+          data-scroll-link
+        >
+          {faq.contactLabel}
+        </ButtonLink>
+      </div>
       <div class="faq__list">
         {faq.items.map((item, index) => (
           <details class="faq-item" name="faq" open={index === 0}>
             <summary class="faq-item__question">
               <span>{item.question}</span>
-              <Icon name="bi:plus-circle" class="faq-item__icon faq-item__icon--open" />
-              <Icon name="bi:dash-circle" class="faq-item__icon faq-item__icon--close" />
+              <Icon name="bi:plus-lg" class="faq-item__icon faq-item__icon--open" />
+              <Icon name="bi:dash-lg" class="faq-item__icon faq-item__icon--close" />
             </summary>
             <div class="faq-item__answer">
               {item.answer.map((paragraph) => (
@@ -39,37 +56,42 @@ const headingId = 'faq-title';
 
 <style>
   .faq {
+    --fs-section-title: clamp(2rem, 1.5rem + 1.9vw, 3.25rem);
+
     padding: var(--space-section) 0;
   }
 
-  .faq__list {
-    max-width: 800px;
-    margin: 0 auto;
+  .faq__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 40px clamp(2.5rem, 1rem + 4vw, 5.5rem);
+  }
+
+  .faq__intro {
+    position: sticky;
+    top: 110px;
+  }
+
+  .faq__intro :global(.faq__heading) {
+    margin-bottom: 28px;
   }
 
   .faq-item {
-    position: relative;
-    margin-bottom: 25px;
-    border: 1px solid color-mix(in srgb, var(--color-accent) 22%, transparent);
-    border-radius: 15px;
-    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
     interpolate-size: allow-keywords;
   }
 
-  :global(:root[data-theme='light']) .faq-item {
-    background-color: var(--color-canvas-alt);
-  }
-
   .faq-item:last-child {
-    margin-bottom: 0;
+    border-bottom: 1px solid var(--color-border);
   }
 
   .faq-item::details-content {
     height: 0;
     overflow: clip;
     transition:
-      height var(--duration-fast) ease,
-      content-visibility var(--duration-fast) allow-discrete;
+      height var(--duration-base) ease,
+      content-visibility var(--duration-base) allow-discrete;
   }
 
   .faq-item[open]::details-content {
@@ -79,15 +101,20 @@ const headingId = 'faq-title';
   .faq-item__question {
     position: relative;
     display: block;
-    padding: 20px 55px 20px 30px;
-    border-radius: 15px;
-    font-size: 1.25rem;
+    padding: 24px 44px 24px 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-h5);
     font-weight: var(--fw-medium);
     line-height: 1.3;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
     color: var(--color-heading);
     list-style: none;
     cursor: pointer;
+    transition: color var(--duration-fast);
+  }
+
+  .faq-item__question:hover {
+    color: var(--color-accent);
   }
 
   .faq-item__question::-webkit-details-marker {
@@ -96,11 +123,10 @@ const headingId = 'faq-title';
 
   .faq-item__question :global(.faq-item__icon) {
     position: absolute;
-    top: 20px;
-    right: 24px;
-    font-size: 26px;
+    top: 26px;
+    right: 4px;
+    font-size: 20px;
     color: var(--color-accent);
-    transition: transform var(--duration-fast) ease-in-out;
   }
 
   .faq-item__question :global(.faq-item__icon--close) {
@@ -116,7 +142,7 @@ const headingId = 'faq-title';
   }
 
   .faq-item__answer {
-    padding: 5px 30px 30px;
+    padding: 0 44px 26px 0;
     color: var(--color-text-muted);
   }
 
@@ -124,20 +150,13 @@ const headingId = 'faq-title';
     margin-bottom: 0;
   }
 
-  @media (max-width: 575.98px) {
-    .faq-item__question {
-      padding: 17px 45px 17px 20px;
-      font-size: 1.125rem;
+  @media (max-width: 991.98px) {
+    .faq__grid {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .faq-item__question :global(.faq-item__icon) {
-      top: 17px;
-      right: 17px;
-      font-size: 22px;
-    }
-
-    .faq-item__answer {
-      padding: 5px 20px 20px;
+    .faq__intro {
+      position: static;
     }
   }
 </style>

@@ -22,7 +22,7 @@ const symbolId = (icon: IconName): string => `stack-icon-${uniqueIcons.indexOf(i
     <p class="stack-strip__label">{label}</p>
     <svg class="visually-hidden" aria-hidden="true" focusable="false">
       {uniqueIcons.map((icon) => {
-        const { viewBox, body } = resolveIcon(icon);
+        const { viewBox, body } = resolveIcon(icon, true);
         return <symbol id={symbolId(icon)} viewBox={viewBox} set:html={body} />;
       })}
     </svg>
@@ -138,6 +138,10 @@ const symbolId = (icon: IconName): string => `stack-icon-${uniqueIcons.indexOf(i
     .stack-strip__label {
       flex: none;
       padding-inline: 15px;
+    }
+
+    .stack-strip__viewport {
+      flex: none;
     }
   }
 

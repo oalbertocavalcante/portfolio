@@ -4,11 +4,12 @@ import { resolveIcon, type IconName } from '@/lib/icons';
 interface Props {
   name: IconName;
   label?: string;
+  monochrome?: boolean;
   class?: string;
 }
 
-const { name, label, class: className } = Astro.props;
-const { viewBox, body } = resolveIcon(name);
+const { name, label, monochrome = false, class: className } = Astro.props;
+const { viewBox, body } = resolveIcon(name, monochrome);
 ---
 
 <svg

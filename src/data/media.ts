@@ -1,13 +1,13 @@
 import type { ImageMetadata } from 'astro';
 import profile from '@/assets/images/profile.webp';
-import personalPortfolio from '@/assets/images/projects/personal-portfolio.webp';
 import reportAutomation from '@/assets/images/projects/report-automation.webp';
-import taskApi from '@/assets/images/projects/task-api.webp';
+import serviceApi from '@/assets/images/projects/service-api.webp';
 import vulnerabilityScanner from '@/assets/images/projects/vulnerability-scanner.webp';
+import webPlatform from '@/assets/images/projects/web-platform.webp';
 
 const projects: Record<string, ImageMetadata> = {
-  'personal-portfolio': personalPortfolio,
-  'task-api': taskApi,
+  'web-platform': webPlatform,
+  'service-api': serviceApi,
   'vulnerability-scanner': vulnerabilityScanner,
   'report-automation': reportAutomation,
 };

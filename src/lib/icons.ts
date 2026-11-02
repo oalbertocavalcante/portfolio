@@ -21,7 +21,7 @@ const collections: Record<IconCollection, IconifyJSON> = {
   'devicon-plain': deviconPlain as IconifyJSON,
 };
 
-export function resolveIcon(name: IconName): ResolvedIcon {
+export function resolveIcon(name: IconName, monochrome = false): ResolvedIcon {
   const [prefix, iconName = ''] = name.split(':') as [IconCollection, string];
   const data = getIconData(collections[prefix], iconName);
   if (!data) {
@@ -38,5 +38,8 @@ export function resolveIcon(name: IconName): ResolvedIcon {
     );
   }
 
-  return { viewBox: svg.attributes.viewBox, body: replaceIDs(svg.body) };
+  const body = monochrome
+    ? svg.body.replace(/fill="#[0-9a-f]{3,8}"/gi, 'fill="currentColor"')
+    : svg.body;
+  return { viewBox: svg.attributes.viewBox, body: replaceIDs(body) };
 }

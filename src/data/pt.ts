@@ -25,6 +25,7 @@ export const pt = {
     highlights: 'destaques',
     services: 'servicos',
     projects: 'projetos',
+    process: 'metodo',
     resume: 'experiencia',
     skills: 'habilidades',
     testimonials: 'depoimentos',
@@ -34,8 +35,8 @@ export const pt = {
   navigation: [
     { section: 'services', label: 'Serviços' },
     { section: 'projects', label: 'Projetos' },
-    { section: 'resume', label: 'Experiência' },
-    { section: 'skills', label: 'Habilidades' },
+    { section: 'process', label: 'Método' },
+    { section: 'resume', label: 'Trajetória' },
     { section: 'testimonials', label: 'Depoimentos' },
     { section: 'contact', label: 'Contato' },
   ],
@@ -60,34 +61,56 @@ export const pt = {
     { value: '10', suffix: '+', label: 'Tecnologias\nem uso' },
     { value: '5', label: 'Certificações\nobtidas' },
   ],
+  statement: {
+    lead: 'Software confiável é resultado de decisões simples, documentadas e testadas.',
+    highlight: 'Esse é o critério aplicado a cada arquitetura, revisão de código e entrega,',
+    closing: 'do primeiro commit à operação em produção.',
+  },
   highlights: {
-    eyebrow: 'Diferenciais',
-    title: 'O que eu entrego',
+    title: 'O padrão de cada entrega',
+    description: 'Práticas que mantêm um sistema compreensível, seguro e fácil de evoluir.',
     items: [
       {
-        icon: 'bi:code-slash',
-        title: 'Código limpo',
+        icon: 'bi:diagram-3',
+        title: 'Arquitetura documentada',
         description:
-          'Soluções legíveis, testadas e fáceis de manter, seguindo boas práticas de engenharia.',
+          'Decisões registradas e diagramas atualizados, para que o sistema continue compreensível quando a equipe crescer.',
       },
       {
         icon: 'bi:shield-lock',
-        title: 'Segurança desde o início',
+        title: 'Segurança por padrão',
         description:
-          'Atenção a vulnerabilidades e boas práticas de segurança em cada etapa do desenvolvimento.',
+          'Controle de acesso, validação de entrada e revisão de dependências desde a primeira versão.',
       },
       {
-        icon: 'bi:rocket-takeoff',
-        title: 'Entrega com foco',
+        icon: 'bi:check2-circle',
+        title: 'Testes automatizados',
         description:
-          'Comunicação clara, prazos realistas e acompanhamento próximo do início ao fim.',
+          'Testes unitários e de ponta a ponta executados em cada alteração, antes de chegar à produção.',
+      },
+      {
+        icon: 'bi:arrow-repeat',
+        title: 'Entrega contínua',
+        description:
+          'Publicações pequenas, frequentes e fáceis de reverter, com pipelines reproduzíveis.',
+      },
+      {
+        icon: 'bi:activity',
+        title: 'Observabilidade',
+        description:
+          'Logs, métricas e alertas que revelam o problema antes de ele chegar ao usuário.',
+      },
+      {
+        icon: 'bi:speedometer2',
+        title: 'Desempenho medido',
+        description: 'Metas de tempo de resposta definidas no início e acompanhadas com dados.',
       },
     ],
   },
   services: {
-    title: 'Meus serviços',
+    title: 'Serviços',
     description:
-      'Transformo ideias em projetos de software bem estruturados, seguros e prontos para crescer.',
+      'Do desenho da arquitetura à operação em produção, com responsabilidade técnica em cada etapa.',
     linkLabel: 'Conversar sobre',
     items: [
       {
@@ -113,7 +136,8 @@ export const pt = {
     ],
   },
   projects: {
-    title: 'Projetos recentes',
+    title: 'Projetos em destaque',
+    description: 'Uma seleção de sistemas, ferramentas e automações.',
     filterLabel: 'Filtrar projetos por categoria',
     allLabel: 'Todos',
     linkLabel: 'Ver repositório',
@@ -121,7 +145,7 @@ export const pt = {
     page: {
       homeLabel: 'Início',
       breadcrumbLabel: 'Trilha de navegação',
-      roleLabel: 'Minha função',
+      roleLabel: 'Função',
       periodLabel: 'Período',
       stackLabel: 'Tecnologias',
       highlightsLabel: 'Destaques',
@@ -136,18 +160,18 @@ export const pt = {
     ],
     items: [
       {
-        slug: 'personal-portfolio',
-        title: 'Portfólio pessoal',
-        summary: 'Site estático bilíngue com foco em desempenho e acessibilidade.',
+        slug: 'web-platform',
+        title: 'Plataforma web',
+        summary: 'Aplicação web bilíngue com foco em desempenho e acessibilidade.',
         categories: ['web'],
-        imageAlt: 'Tela inicial do projeto de portfólio pessoal',
+        imageAlt: 'Tela inicial da plataforma web',
       },
       {
-        slug: 'task-api',
-        title: 'API de tarefas',
+        slug: 'service-api',
+        title: 'API de serviços',
         summary: 'API REST com autenticação, testes automatizados e documentação.',
         categories: ['api', 'web'],
-        imageAlt: 'Painel da API de tarefas',
+        imageAlt: 'Resposta da API de serviços e gráfico de latência',
       },
       {
         slug: 'vulnerability-scanner',
@@ -165,18 +189,40 @@ export const pt = {
       },
     ],
   },
+  process: {
+    title: 'Como o trabalho acontece',
+    description: 'Quatro etapas que tornam prazos, riscos e decisões visíveis do início ao fim.',
+    items: [
+      {
+        title: 'Diagnóstico',
+        description:
+          'Entender o problema, os usuários e as restrições técnicas antes de escrever código.',
+      },
+      {
+        title: 'Arquitetura',
+        description:
+          'Definir componentes, riscos e critérios de sucesso, com escopo e prazos claros.',
+      },
+      {
+        title: 'Construção',
+        description: 'Entregas curtas, com revisão de código e testes automatizados em cada etapa.',
+      },
+      {
+        title: 'Operação',
+        description: 'Publicação, monitoramento e ajustes com base no uso real do sistema.',
+      },
+    ],
+  },
   resume: {
     experience: {
-      title: 'Minha experiência',
-      icon: 'bi:briefcase',
+      title: 'Trajetória',
       items: [
         { period: '2025 - Atual', title: 'Engenheiro de software', place: 'Empresa, Brasília' },
         { period: '2023 - 2025', title: 'Desenvolvedor de software', place: 'Empresa, Brasília' },
       ],
     },
     education: {
-      title: 'Minha formação',
-      icon: 'bi:mortarboard',
+      title: 'Formação e certificações',
       items: [
         { title: 'Computação', place: 'Universidade de Brasília' },
         { period: '2024', title: 'Certificação em segurança', place: 'Instituição certificadora' },
@@ -216,13 +262,14 @@ export const pt = {
     ],
   },
   testimonials: {
-    title: 'O que dizem sobre mim',
-    description: 'Relatos de quem já trabalhou comigo em projetos e equipes.',
+    title: 'Depoimentos',
+    description: 'Relatos de quem trabalhou nos mesmos projetos e equipes.',
     items: [],
   },
   faq: {
-    eyebrow: 'Perguntas frequentes',
-    title: 'Como posso ajudar?',
+    title: 'Perguntas frequentes',
+    description: 'O que costuma surgir antes de começar um projeto.',
+    contactLabel: 'Enviar outra pergunta',
     items: [
       {
         question: 'Em que tipo de projeto você atua?',
@@ -231,36 +278,40 @@ export const pt = {
         ],
       },
       {
+        question: 'Como começa uma colaboração?',
+        answer: [
+          'Com uma conversa sobre o problema, o contexto e as restrições. Em seguida, você recebe uma proposta de escopo e próximos passos.',
+        ],
+      },
+      {
         question: 'Quais tecnologias você mais utiliza?',
         answer: [
-          'Trabalho principalmente com Python, JavaScript e TypeScript, além de ferramentas de automação e infraestrutura. A seção de habilidades traz a lista completa.',
+          'Principalmente Python, JavaScript e TypeScript, além de ferramentas de automação e infraestrutura. A seção de competências traz a lista completa.',
         ],
       },
       {
-        question: 'Você trabalha de forma remota?',
+        question: 'O trabalho pode ser remoto?',
         answer: [
-          'Sim. Tenho experiência com trabalho remoto e híbrido, com comunicação clara e acompanhamento frequente.',
+          'Sim. O trabalho pode ser remoto ou híbrido, com comunicação clara e acompanhamento frequente.',
         ],
       },
       {
-        question: 'Como posso entrar em contato?',
+        question: 'Como entrar em contato?',
         answer: [
-          'Pelo formulário desta página ou pelo LinkedIn. Costumo responder em até dois dias úteis.',
+          'Pelo formulário desta página ou pelo LinkedIn. A resposta costuma chegar em até dois dias úteis.',
         ],
       },
     ],
   },
   callToAction: {
-    eyebrow: 'Vamos construir algo juntos',
-    title: 'Pronto para tirar a sua próxima ideia do papel?',
-    contactLabel: 'Fale comigo',
+    title: 'Tem um sistema para construir ou estabilizar?',
+    contactLabel: 'Iniciar uma conversa',
     resumeLabel: 'Baixar currículo',
     projectsLabel: 'Ver projetos',
   },
   contact: {
-    title: 'Vamos trabalhar juntos!',
-    description:
-      'Conte um pouco sobre a oportunidade ou o projeto. Respondo o mais rápido possível.',
+    title: 'Descreva o seu projeto',
+    description: 'Informe o contexto e o objetivo. A resposta chega pelo e-mail informado.',
     form: {
       firstName: 'Nome',
       lastName: 'Sobrenome',
@@ -309,12 +360,12 @@ export const pt = {
       captchaPending: 'Conclua a verificação de segurança e envie novamente.',
       captchaFailed: 'A verificação de segurança falhou. Recarregue a página e tente de novo.',
       sending: 'Enviando sua mensagem...',
-      success: 'Mensagem enviada com sucesso! Retorno em breve.',
+      success: 'Mensagem enviada. A resposta chega pelo e-mail informado.',
       failure:
         'Não foi possível enviar agora. Tente novamente mais tarde ou fale comigo pelo LinkedIn.',
       networkFailure: 'Falha de conexão. Verifique sua internet e tente novamente.',
       topicTemplate: 'Gostaria de conversar sobre {topic}.',
-      emailSubject: 'Contato pelo portfólio',
+      emailSubject: 'Contato pelo site',
     },
   },
   footer: {
