@@ -1,0 +1,109 @@
+---
+import PageSection from '@/components/layout/PageSection.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import type { SiteContent } from '@/data/types';
+
+interface Props {
+  content: SiteContent;
+}
+
+const { content } = Astro.props;
+const { process, anchors } = content;
+const headingId = 'process-title';
+---
+
+{process.items.length > 0 && (
+  <PageSection
+    section="process"
+    anchor={anchors.process}
+    tone="band-alt"
+    labelledBy={headingId}
+    class="process"
+  >
+    <div class="container-wide">
+      <SectionHeading id={headingId} title={process.title} description={process.description} />
+      <ol class="process__steps list-reset">
+        {process.items.map((item, index) => (
+          <li class="process-step">
+            <span class="process-step__number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 class="process-step__title">{item.title}</h3>
+            <p class="process-step__description">{item.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </PageSection>
+)}
+
+<style>
+  .process {
+    padding: var(--space-section) 0;
+  }
+
+  .process__steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .process-step {
+    position: relative;
+    padding: 34px 32px 0 0;
+    border-top: 2px solid var(--color-border);
+  }
+
+  .process-step::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background-color: var(--color-accent);
+  }
+
+  .process-step__number {
+    display: block;
+    margin-bottom: 18px;
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.75rem + 1.6vw, 3.25rem);
+    font-weight: var(--fw-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-accent);
+  }
+
+  .process-step__title {
+    margin-bottom: 12px;
+    font-size: var(--fs-h4);
+  }
+
+  .process-step__description {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 991.98px) {
+    .process__steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .process-step {
+      padding: 0 0 36px 34px;
+      border-top: 0;
+      border-left: 2px solid var(--color-border);
+    }
+
+    .process-step:last-child {
+      padding-bottom: 0;
+    }
+
+    .process-step::before {
+      top: 0;
+      left: -8px;
+    }
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
-import Icon from '@/components/ui/Icon.astro';
 import type { SkillItem } from '@/data/types';
+import { resolveIcon, type IconName } from '@/lib/icons';
 
 interface Props {
   label: string;
@@ -13,18 +13,28 @@ const { label, items } = Astro.props;
 const repetitions = Math.ceil(MIN_ITEMS_PER_GROUP / Math.max(items.length, 1));
 const sequence = Array.from({ length: repetitions }, () => items).flat();
 const groups = [0, 1];
+const uniqueIcons = [...new Set(items.map((item) => item.icon))];
+const symbolId = (icon: IconName): string => `stack-icon-${uniqueIcons.indexOf(icon)}`;
 ---
 
 {items.length > 0 && (
   <div class="stack-strip" data-overflow-allowed>
     <p class="stack-strip__label">{label}</p>
+    <svg class="visually-hidden" aria-hidden="true" focusable="false">
+      {uniqueIcons.map((icon) => {
+        const { viewBox, body } = resolveIcon(icon);
+        return <symbol id={symbolId(icon)} viewBox={viewBox} set:html={body} />;
+      })}
+    </svg>
     <div class="stack-strip__viewport" aria-hidden="true">
       <div class="stack-strip__track">
         {groups.map(() => (
           <ul class="stack-strip__group list-reset">
             {sequence.map((item) => (
               <li class="stack-strip__item">
-                <Icon name={item.icon} class="stack-strip__icon" />
+                <svg class="stack-strip__icon" focusable="false">
+                  <use href={`#${symbolId(item.icon)}`} />
+                </svg>
                 <span>{item.name}</span>
               </li>
             ))}
@@ -104,8 +114,11 @@ const groups = [0, 1];
     color: var(--color-heading);
   }
 
-  .stack-strip__item :global(.stack-strip__icon) {
-    font-size: 26px;
+  .stack-strip__icon {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
   }
 
   @keyframes stack-strip-scroll {

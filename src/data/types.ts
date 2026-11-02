@@ -150,11 +150,16 @@ export interface ResumeContent {
 export interface SkillItem {
   name: string;
   icon: IconName;
-  level: number;
+}
+
+export interface SkillGroup {
+  title: string;
+  items: SkillItem[];
 }
 
 export interface SkillsContent extends SectionIntro {
-  items: SkillItem[];
+  stripLabel: string;
+  groups: SkillGroup[];
 }
 
 export interface TestimonialItem {
@@ -269,7 +274,6 @@ export interface SiteContent {
   header: HeaderContent;
   hero: HeroContent;
   stats: StatItem[];
-  roles: string[];
   highlights: HighlightsContent;
   services: ServicesContent;
   projects: ProjectsContent;

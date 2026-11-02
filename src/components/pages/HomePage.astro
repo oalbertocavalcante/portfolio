@@ -9,9 +9,9 @@ import HeroSection from '@/components/sections/HeroSection.astro';
 import HighlightsSection from '@/components/sections/HighlightsSection.astro';
 import ProjectsSection from '@/components/sections/ProjectsSection.astro';
 import ResumeSection from '@/components/sections/ResumeSection.astro';
-import RoleTicker from '@/components/sections/RoleTicker.astro';
 import ServicesSection from '@/components/sections/ServicesSection.astro';
 import SkillsSection from '@/components/sections/SkillsSection.astro';
+import StackStrip from '@/components/sections/StackStrip.astro';
 import TestimonialsSection from '@/components/sections/TestimonialsSection.astro';
 import { getContent } from '@/data';
 import { getNavigation } from '@/data/sections';
@@ -32,7 +32,10 @@ const navigation = getNavigation(content);
   <SiteHeader locale={locale} paths={homePaths} content={content} navigation={navigation} />
   <main id="main">
     <HeroSection locale={locale} content={content} />
-    <RoleTicker roles={content.roles} />
+    <StackStrip
+      label={content.skills.stripLabel}
+      items={content.skills.groups.flatMap((group) => group.items)}
+    />
     <HighlightsSection content={content} />
     <ServicesSection content={content} />
     <ProjectsSection locale={locale} content={content} />

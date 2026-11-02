@@ -60,14 +60,6 @@ export const pt = {
     { value: '10', suffix: '+', label: 'Tecnologias\nem uso' },
     { value: '5', label: 'Certificações\nobtidas' },
   ],
-  roles: [
-    'Desenvolvimento web',
-    'Back-end',
-    'Front-end',
-    'Segurança da informação',
-    'Automação',
-    'Cloud',
-  ],
   highlights: {
     eyebrow: 'Diferenciais',
     title: 'O que eu entrego',
@@ -192,16 +184,35 @@ export const pt = {
     },
   },
   skills: {
-    title: 'Minhas habilidades',
-    description:
-      'Tecnologias e ferramentas que uso no dia a dia para construir soluções completas.',
-    items: [
-      { name: 'Python', icon: 'devicon:python', level: 90 },
-      { name: 'JavaScript', icon: 'devicon:javascript', level: 85 },
-      { name: 'TypeScript', icon: 'devicon:typescript', level: 80 },
-      { name: 'React', icon: 'devicon:react', level: 75 },
-      { name: 'Docker', icon: 'devicon:docker', level: 70 },
-      { name: 'Linux', icon: 'devicon-plain:linux', level: 85 },
+    title: 'Competências técnicas',
+    description: 'Ferramentas usadas no dia a dia para projetar, construir e operar software.',
+    stripLabel: 'Tecnologias usadas nos projetos',
+    groups: [
+      {
+        title: 'Linguagens',
+        items: [
+          { name: 'Python', icon: 'devicon-plain:python' },
+          { name: 'TypeScript', icon: 'devicon-plain:typescript' },
+          { name: 'JavaScript', icon: 'devicon-plain:javascript' },
+        ],
+      },
+      {
+        title: 'Aplicações e dados',
+        items: [
+          { name: 'React', icon: 'devicon:react' },
+          { name: 'Node.js', icon: 'devicon-plain:nodejs' },
+          { name: 'PostgreSQL', icon: 'devicon-plain:postgresql' },
+        ],
+      },
+      {
+        title: 'Infraestrutura e entrega',
+        items: [
+          { name: 'Docker', icon: 'devicon-plain:docker' },
+          { name: 'Linux', icon: 'devicon-plain:linux' },
+          { name: 'Git', icon: 'devicon-plain:git' },
+          { name: 'GitHub Actions', icon: 'devicon-plain:githubactions' },
+        ],
+      },
     ],
   },
   testimonials: {

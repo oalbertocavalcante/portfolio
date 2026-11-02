@@ -60,14 +60,6 @@ export const en = {
     { value: '10', suffix: '+', label: 'Technologies\nin use' },
     { value: '5', label: 'Earned\ncertifications' },
   ],
-  roles: [
-    'Web development',
-    'Back-end',
-    'Front-end',
-    'Information security',
-    'Automation',
-    'Cloud',
-  ],
   highlights: {
     eyebrow: 'Strengths',
     title: 'What I deliver',
@@ -189,15 +181,35 @@ export const en = {
     },
   },
   skills: {
-    title: 'My skills',
-    description: 'Technologies and tools I use every day to build complete solutions.',
-    items: [
-      { name: 'Python', icon: 'devicon:python', level: 90 },
-      { name: 'JavaScript', icon: 'devicon:javascript', level: 85 },
-      { name: 'TypeScript', icon: 'devicon:typescript', level: 80 },
-      { name: 'React', icon: 'devicon:react', level: 75 },
-      { name: 'Docker', icon: 'devicon:docker', level: 70 },
-      { name: 'Linux', icon: 'devicon-plain:linux', level: 85 },
+    title: 'Technical skills',
+    description: 'Tools used every day to design, build and operate software.',
+    stripLabel: 'Technologies used in the projects',
+    groups: [
+      {
+        title: 'Languages',
+        items: [
+          { name: 'Python', icon: 'devicon-plain:python' },
+          { name: 'TypeScript', icon: 'devicon-plain:typescript' },
+          { name: 'JavaScript', icon: 'devicon-plain:javascript' },
+        ],
+      },
+      {
+        title: 'Applications and data',
+        items: [
+          { name: 'React', icon: 'devicon:react' },
+          { name: 'Node.js', icon: 'devicon-plain:nodejs' },
+          { name: 'PostgreSQL', icon: 'devicon-plain:postgresql' },
+        ],
+      },
+      {
+        title: 'Infrastructure and delivery',
+        items: [
+          { name: 'Docker', icon: 'devicon-plain:docker' },
+          { name: 'Linux', icon: 'devicon-plain:linux' },
+          { name: 'Git', icon: 'devicon-plain:git' },
+          { name: 'GitHub Actions', icon: 'devicon-plain:githubactions' },
+        ],
+      },
     ],
   },
   testimonials: {

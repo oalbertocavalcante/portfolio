@@ -7,7 +7,7 @@ export function getEnabledSections(content: SiteContent): Set<SectionKey> {
     services: content.services.items.length > 0,
     projects: content.projects.items.length > 0,
     resume: content.resume.experience.items.length > 0 || content.resume.education.items.length > 0,
-    skills: content.skills.items.length > 0,
+    skills: content.skills.groups.length > 0,
     testimonials: content.testimonials.items.length > 0,
     faq: content.faq.items.length > 0,
     contact: true,
