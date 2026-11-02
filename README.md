@@ -1,6 +1,6 @@
 # Portfólio de Alberto Cavalcante
 
-Site pessoal bilíngue (português e inglês) que apresenta experiência, projetos, habilidades e formas de contato. É gerado de forma estática com Astro e publicado no GitHub Pages.
+Site profissional bilíngue (português e inglês) que apresenta serviços, projetos, método de trabalho, trajetória e formas de contato. É gerado de forma estática com Astro e publicado no GitHub Pages.
 
 ![Astro](https://img.shields.io/badge/Astro-7.4-BC52EE?logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
@@ -19,29 +19,31 @@ Site pessoal bilíngue (português e inglês) que apresenta experiência, projet
 
 - Conteúdo em português (`/`) e inglês (`/en/`), com troca de idioma que mantém a seção atual.
 - Tema escuro por padrão e tema claro opcional, lembrado entre visitas e aplicado antes da primeira pintura.
-- Seções de apresentação, destaques, serviços, projetos com filtro, experiência e formação, habilidades, depoimentos, perguntas frequentes, chamada final e contato.
+- Seções de apresentação, tecnologias, declaração, diferenciais, serviços, projetos com filtro, método de trabalho, trajetória e formação, competências, depoimentos, perguntas frequentes, chamada final e contato.
+- Gráfico de atividade em canvas, que anima na abertura e reage ao ponteiro sem adicionar elementos à página.
+- Rolagem nativa, sem suavização por script e sem animações de entrada, para o conteúdo responder de imediato.
 - Seções sem conteúdo deixam de ser renderizadas e saem do menu automaticamente.
 - Páginas de detalhes de projeto geradas a partir dos dados (`/projetos/<slug>/` e `/en/projects/<slug>/`).
 - Botão para baixar o currículo no idioma da página.
 - Formulário de contato com várias camadas contra spam, robôs e conteúdo malicioso.
 - Layout responsivo de 320 px a 2560 px, sem rolagem horizontal da página.
-- Animações que respeitam a preferência de movimento reduzido do sistema.
+- Movimento que respeita a preferência de movimento reduzido do sistema.
 - SEO com URL canônica, `hreflang`, Open Graph, dados estruturados e sitemap.
 
 ## Tecnologias
 
-| Área       | Ferramentas                                                           |
-| ---------- | --------------------------------------------------------------------- |
-| Framework  | Astro 7 com geração estática e roteamento i18n                        |
-| Linguagem  | TypeScript no modo mais estrito                                       |
-| Estilos    | CSS com tokens de design, sem frameworks de CSS                       |
-| Tipografia | Sora e Russo One, servidas pelo próprio site via Fontsource           |
-| Ícones     | Iconify com Bootstrap Icons e Devicon, renderizados como SVG no build |
-| Interação  | Lenis (rolagem suave) e Swiper (carrossel de depoimentos)             |
-| Formulário | Formspree, com Cloudflare Turnstile opcional                          |
-| Testes     | Executor de testes nativo do Node, Playwright e axe-core              |
-| Qualidade  | `astro check`, Prettier e EditorConfig                                |
-| Entrega    | GitHub Actions e GitHub Pages                                         |
+| Área       | Ferramentas                                                              |
+| ---------- | ------------------------------------------------------------------------ |
+| Framework  | Astro 7 com geração estática e roteamento i18n                           |
+| Linguagem  | TypeScript no modo mais estrito                                          |
+| Estilos    | CSS com tokens de design, sem frameworks de CSS                          |
+| Tipografia | Bricolage Grotesque e Manrope, servidas pelo próprio site via Fontsource |
+| Ícones     | Iconify com Bootstrap Icons e Devicon, renderizados como SVG no build    |
+| Interação  | Canvas nativo (gráfico de atividade) e Swiper (carrossel de depoimentos) |
+| Formulário | Formspree, com Cloudflare Turnstile opcional                             |
+| Testes     | Executor de testes nativo do Node, Playwright e axe-core                 |
+| Qualidade  | `astro check`, Prettier e EditorConfig                                   |
+| Entrega    | GitHub Actions e GitHub Pages                                            |
 
 ## Requisitos
 
@@ -129,7 +131,8 @@ Por segurança, o build aceita apenas links externos em HTTPS para GitHub e Link
 - Os textos de cada idioma ficam em `src/data/pt.ts` e `src/data/en.ts`, que seguem o tipo `SiteContent` de `src/data/types.ts`. O build falha se faltar algum campo em um dos idiomas.
 - As imagens ficam em `src/assets/images/` e são registradas em `src/data/media.ts`. O Astro gera versões otimizadas em WebP com os tamanhos adequados.
 - Um projeto com o campo `details` ganha uma página própria. Os dois idiomas precisam ter os mesmos projetos com detalhes.
-- Os ícones de habilidades usam os nomes do Iconify, como `devicon:python` ou `devicon-plain:linux`. Ícones muito pesados interrompem o build com a sugestão da variante monocromática.
+- As competências ficam em `skills.groups`, e a mesma lista alimenta a faixa de tecnologias abaixo da apresentação. Os ícones usam os nomes do Iconify, como `devicon-plain:python`. Ícones muito pesados interrompem o build com a sugestão da variante monocromática.
+- Listas vazias escondem o elemento correspondente, como `stats` e `testimonials.items`.
 
 ## Formulário de contato
 
@@ -158,7 +161,7 @@ O resultado é gravado em `src/data/moderation-terms.json`.
 
 ## Segurança
 
-- Política de segurança de conteúdo (CSP) com hashes para scripts e estilos, sem `eval` e sem scripts de terceiros além do Turnstile, quando configurado.
+- Política de segurança de conteúdo (CSP) com hashes calculados no build para scripts e estilos, sem `eval` e sem scripts de terceiros além do Turnstile, quando configurado.
 - Origens do Formspree e do Turnstile liberadas na CSP somente quando configuradas.
 - Links externos com `rel="noopener noreferrer"` e lista de domínios permitidos verificada no build.
 - Fontes, ícones e bibliotecas servidos pelo próprio site, sem CDN.
@@ -168,7 +171,8 @@ O resultado é gravado em `src/data/moderation-terms.json`.
 - **Unitários**: normalização de texto, regras dos campos e bloqueio de conteúdo do formulário.
 - **Layout**: ausência de rolagem horizontal em 15 larguras de tela, nos dois idiomas e nos dois temas.
 - **Navegação**: menu, item ativo, menu mobile, troca de idioma, persistência do tema, voltar ao topo e página 404.
-- **Interações**: filtro de projetos, perguntas frequentes, contadores e serviços.
+- **Conteúdo**: ausência de saudações e de referências a estágio nos dois idiomas.
+- **Interações**: filtro de projetos, perguntas frequentes, gráfico de atividade, contadores e serviços.
 - **Formulário**: validações, bloqueios, campo armadilha, envio com sucesso, limite de reenvio e falha do servidor, com o Formspree simulado.
 - **Acessibilidade**: análise com axe-core sem violações sérias ou críticas.
 - **Links e segurança**: links e imagens válidos, sitemap e robots publicados, CSP presente, ausência de estilos e manipuladores de evento inline e nenhum erro de console ou violação da CSP.
@@ -189,7 +193,7 @@ O workflow `.github/workflows/deploy.yml` roda a cada push e pull request na bra
 │   ├── assets/images/     Foto e imagens dos projetos
 │   ├── components/
 │   │   ├── contact/       Formulário e dados de contato
-│   │   ├── layout/        Cabeçalho, rodapé, preloader e controles globais
+│   │   ├── layout/        Cabeçalho, rodapé e controles globais
 │   │   ├── pages/         Composição das páginas
 │   │   ├── sections/      Seções da página inicial
 │   │   └── ui/            Componentes reutilizáveis
@@ -200,7 +204,7 @@ O workflow `.github/workflows/deploy.yml` roda a cada push e pull request na bra
 │   ├── lib/               Ícones e validação de links
 │   ├── pages/             Rotas do site
 │   ├── scripts/           Comportamentos no navegador
-│   └── styles/            Tokens, base, botões e animações
+│   └── styles/            Fontes, tokens, base e botões
 └── tests/
     ├── e2e/               Testes de ponta a ponta
     └── unit/              Testes unitários
