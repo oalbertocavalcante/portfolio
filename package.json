@@ -28,7 +28,6 @@
     "@iconify-json/devicon-plain": "1.2.64",
     "@iconify/utils": "3.1.7",
     "astro": "7.4.2",
-    "lenis": "1.3.27",
     "swiper": "14.3.0"
   },
   "devDependencies": {

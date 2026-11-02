@@ -1,24 +1,10 @@
-import 'lenis/dist/lenis.css';
-import Lenis from 'lenis';
 import { prefersReducedMotion } from './motion';
-import { onPageReady } from './page-ready';
 
 const ANCHOR_OFFSET = -90;
+
 const root = document.documentElement;
 
-let lenis: Lenis | null = null;
-
-onPageReady(() => {
-  if (prefersReducedMotion()) return;
-  lenis = new Lenis({ autoRaf: true });
-  if (root.classList.contains('is-scroll-locked')) lenis.stop();
-});
-
 export function scrollToPosition(target: HTMLElement | number, offset = 0): void {
-  if (lenis) {
-    lenis.scrollTo(target, { offset });
-    return;
-  }
   const top =
     typeof target === 'number'
       ? target
@@ -27,10 +13,6 @@ export function scrollToPosition(target: HTMLElement | number, offset = 0): void
 }
 
 export function setScrollLocked(locked: boolean): void {
-  if (lenis) {
-    if (locked) lenis.stop();
-    else lenis.start();
-  }
   root.classList.toggle('is-scroll-locked', locked);
 }
 

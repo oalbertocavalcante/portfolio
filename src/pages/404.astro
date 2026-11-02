@@ -1,5 +1,4 @@
 ---
-import Preloader from '@/components/layout/Preloader.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
 import ButtonLink from '@/components/ui/ButtonLink.astro';
@@ -28,7 +27,6 @@ const secondary = variants.filter((variant) => variant !== primary);
   description={primary?.text.description}
   noindex
 >
-  <Preloader label={content.ui.loading} />
   <SiteHeader locale={defaultLocale} paths={homePaths} content={content} navigation={navigation} />
   <main id="main" class="not-found">
     <div class="container not-found__content">

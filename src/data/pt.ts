@@ -9,7 +9,6 @@ export const pt = {
   },
   ui: {
     skipToContent: 'Pular para o conteúdo',
-    loading: 'Carregando',
     backToTop: 'Voltar ao topo',
     homeLink: 'Início',
     mainNavigation: 'Navegação principal',

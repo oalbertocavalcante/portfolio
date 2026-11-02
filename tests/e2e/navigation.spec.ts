@@ -91,9 +91,21 @@ test('botão de voltar ao topo aparece ao rolar e retorna ao início', async ({ 
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
 });
 
-test('preloader conclui com animações ativas', async ({ page }) => {
+test('conteúdo fica visível sem esperar animações de entrada', async ({ page }) => {
   await openPage(page, pages.pt, { reducedMotion: false });
+  await expect(page.locator('#hero-title')).toBeVisible();
   await expect(page.locator('[data-preloader]')).toHaveCount(0);
+  await expect(page.locator('[data-reveal]')).toHaveCount(0);
+});
+
+test('rolagem responde de imediato, sem suavização por script', async ({ page }) => {
+  await openPage(page, pages.pt, { reducedMotion: false });
+  const moved = await page.evaluate(async () => {
+    window.scrollTo({ top: 1200, behavior: 'instant' });
+    return window.scrollY;
+  });
+  expect(moved).toBe(1200);
+  await expect(page.locator('html.lenis')).toHaveCount(0);
 });
 
 test('endereço inexistente exibe a página 404', async ({ page }) => {

@@ -19,13 +19,11 @@ const headingId = 'call-to-action-title';
 <section class="call-to-action" aria-labelledby={headingId}>
   <div class="container">
     <div class="call-to-action__card">
-      <p class="call-to-action__eyebrow" data-reveal data-reveal-delay="3">
-        {callToAction.eyebrow}
-      </p>
-      <h2 class="call-to-action__title" id={headingId} data-reveal data-reveal-delay="4">
+      <p class="call-to-action__eyebrow">{callToAction.eyebrow}</p>
+      <h2 class="call-to-action__title" id={headingId}>
         {callToAction.title}
       </h2>
-      <div class="call-to-action__actions" data-reveal data-reveal-delay="5">
+      <div class="call-to-action__actions">
         <a
           class="call-to-action__button call-to-action__button--solid"
           href={`#${anchors.contact}`}

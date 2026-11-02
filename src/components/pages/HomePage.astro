@@ -1,5 +1,4 @@
 ---
-import Preloader from '@/components/layout/Preloader.astro';
 import ScrollTopButton from '@/components/layout/ScrollTopButton.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
@@ -30,7 +29,6 @@ const navigation = getNavigation(content);
 ---
 
 <BaseLayout locale={locale} paths={homePaths}>
-  <Preloader label={content.ui.loading} />
   <SiteHeader locale={locale} paths={homePaths} content={content} navigation={navigation} />
   <main id="main">
     <HeroSection locale={locale} content={content} />

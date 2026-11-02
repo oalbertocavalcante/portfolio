@@ -1,7 +1,6 @@
-import { prefersReducedMotion } from './motion';
-import { setScrollLocked } from './smooth-scroll';
+import { setScrollLocked } from './anchor-scroll';
 
-const STICKY_OFFSET = 500;
+const STICKY_OFFSET = 24;
 const desktopQuery = window.matchMedia('(min-width: 992px)');
 
 const header = document.querySelector<HTMLElement>('[data-site-header]');
@@ -19,15 +18,7 @@ function updateSticky(): void {
   const shouldStick = window.scrollY > STICKY_OFFSET;
   if (shouldStick === isSticky) return;
   isSticky = shouldStick;
-
-  if (shouldStick) {
-    header.classList.remove('is-leaving');
-    header.classList.add('is-sticky');
-  } else if (prefersReducedMotion()) {
-    header.classList.remove('is-sticky');
-  } else {
-    header.classList.add('is-leaving');
-  }
+  header.classList.toggle('is-sticky', shouldStick);
 }
 
 function setBackgroundInert(inert: boolean): void {
@@ -87,12 +78,6 @@ function observeSections(): void {
 }
 
 if (header) {
-  header.addEventListener('animationend', () => {
-    if (header.classList.contains('is-leaving')) {
-      header.classList.remove('is-leaving', 'is-sticky');
-    }
-  });
-
   window.addEventListener(
     'scroll',
     () => {

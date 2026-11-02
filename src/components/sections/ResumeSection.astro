@@ -11,8 +11,8 @@ const { content } = Astro.props;
 const { resume, anchors } = content;
 
 const columns = [
-  { key: 'experience', column: resume.experience, reveal: 'fade-right' },
-  { key: 'education', column: resume.education, reveal: 'fade-left' },
+  { key: 'experience', column: resume.experience },
+  { key: 'education', column: resume.education },
 ].filter((entry) => entry.column.items.length > 0);
 const labelledBy = columns.map((entry) => `resume-${entry.key}-title`).join(' ');
 ---
@@ -26,7 +26,7 @@ const labelledBy = columns.map((entry) => `resume-${entry.key}-title`).join(' ')
     class="resume"
   >
     <div class="container-wide resume__grid">
-      {columns.map(({ key, column, reveal }) => (
+      {columns.map(({ key, column }) => (
         <div class="resume__column">
           <SectionHeading
             id={`resume-${key}-title`}
@@ -36,12 +36,8 @@ const labelledBy = columns.map((entry) => `resume-${entry.key}-title`).join(' ')
             class="resume__heading"
           />
           <ol class="resume__list list-reset">
-            {column.items.map((item, index) => (
-              <li
-                class="resume-card"
-                data-reveal={reveal}
-                data-reveal-delay={String(Math.min(index + 3, 9))}
-              >
+            {column.items.map((item) => (
+              <li class="resume-card">
                 {item.period && <p class="resume-card__period">{item.period}</p>}
                 <h3 class="resume-card__title">{item.title}</h3>
                 <p class="resume-card__place">{item.place}</p>

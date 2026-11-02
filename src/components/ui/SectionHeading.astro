@@ -33,20 +33,12 @@ const {
     className,
   ]}
 >
-  {eyebrow && (
-    <p class="section-heading__eyebrow" data-reveal data-reveal-delay="3">
-      {eyebrow}
-    </p>
-  )}
-  <h2 class="section-heading__title" id={id} data-reveal data-reveal-delay="4">
+  {eyebrow && <p class="section-heading__eyebrow">{eyebrow}</p>}
+  <h2 class="section-heading__title" id={id}>
     {icon && <Icon name={icon} class="section-heading__icon" />}
     <span class="section-heading__text">{title}</span>
   </h2>
-  {description && (
-    <p class="section-heading__description" data-reveal data-reveal-delay="5">
-      {description}
-    </p>
-  )}
+  {description && <p class="section-heading__description">{description}</p>}
 </header>
 
 <style>

@@ -58,7 +58,7 @@ const categories = projects.categories.filter((category) => usedCategories.has(c
       />
 
       {categories.length > 1 && (
-        <div class="projects__filter" data-reveal data-reveal-delay="3">
+        <div class="projects__filter">
           <div
             class="filter-group"
             role="group"
@@ -83,44 +83,40 @@ const categories = projects.categories.filter((category) => usedCategories.has(c
                 {category.label}
               </button>
             ))}
-            <span class="filter-group__highlight" aria-hidden="true" data-filter-highlight />
           </div>
         </div>
       )}
-
-      <div class="projects__stage" data-reveal data-reveal-delay="3">
-        <ul class="projects__grid list-reset" data-project-grid>
-          {items.map((item) => (
-            <li class="project-card" data-project-item data-categories={item.categories.join(' ')}>
-              <div class="project-card__media">
-                <Image
-                  src={item.image}
-                  alt={item.imageAlt}
-                  widths={[550, 1100]}
-                  sizes="(min-width: 1400px) 550px, (min-width: 768px) 40vw, 90vw"
-                />
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">{item.title}</h3>
-                <p class="project-card__summary">{item.summary}</p>
-                {item.link && (
-                  <>
-                    <Icon name="bi:arrow-up-right" class="project-card__icon" />
-                    <a
-                      class="project-card__link"
-                      href={item.link.href}
-                      target={item.link.external ? '_blank' : undefined}
-                      rel={item.link.external ? 'noopener noreferrer' : undefined}
-                    >
-                      <span class="visually-hidden">{`${item.link.label}: ${item.title}`}</span>
-                    </a>
-                  </>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul class="projects__grid list-reset" data-project-grid>
+        {items.map((item) => (
+          <li class="project-card" data-project-item data-categories={item.categories.join(' ')}>
+            <div class="project-card__media">
+              <Image
+                src={item.image}
+                alt={item.imageAlt}
+                widths={[550, 1100]}
+                sizes="(min-width: 1400px) 550px, (min-width: 768px) 40vw, 90vw"
+              />
+            </div>
+            <div class="project-card__content">
+              <h3 class="project-card__title">{item.title}</h3>
+              <p class="project-card__summary">{item.summary}</p>
+              {item.link && (
+                <>
+                  <Icon name="bi:arrow-up-right" class="project-card__icon" />
+                  <a
+                    class="project-card__link"
+                    href={item.link.href}
+                    target={item.link.external ? '_blank' : undefined}
+                    rel={item.link.external ? 'noopener noreferrer' : undefined}
+                  >
+                    <span class="visually-hidden">{`${item.link.label}: ${item.title}`}</span>
+                  </a>
+                </>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </PageSection>
 )}
@@ -153,74 +149,31 @@ const categories = projects.categories.filter((category) => usedCategories.has(c
   }
 
   .filter-group__button {
-    position: relative;
-    z-index: 2;
     padding: 12px 25px;
     border-radius: var(--radius-pill);
     font-size: var(--fs-button);
     line-height: 1;
     color: var(--color-heading);
-    transition: color var(--duration-fast);
+    transition:
+      color 0.15s linear,
+      background-color 0.15s linear;
   }
 
-  :global(:root[data-theme='light']) .filter-group__button {
-    color: var(--color-accent);
-  }
-
-  .filter-group__button.is-active,
-  :global(:root[data-theme='light']) .filter-group__button.is-active {
+  .filter-group__button.is-active {
     color: var(--color-on-emphasis);
+    background-color: var(--color-accent-emphasis);
   }
 
   :global(html:not(.has-js)) .filter-group {
     display: none;
   }
 
-  .filter-group__highlight {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    width: 0;
-    height: 0;
-    border-radius: var(--radius-pill);
-    background-image: var(--gradient-emphasis);
-    transition: all 0.5s ease;
-  }
-
-  .projects__stage {
-    position: relative;
-    padding-top: 50px;
-  }
-
-  .projects__stage::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 90%;
-    height: 90%;
-    border-radius: 50%;
-    background: radial-gradient(
-      closest-side,
-      color-mix(in srgb, var(--color-accent) 30%, transparent),
-      transparent
-    );
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-  }
-
   .projects__grid {
-    position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: 4%;
-  }
-
-  .projects__grid:global(.is-enhanced) {
-    display: block;
-    transition: height 0.4s ease;
+    gap: 30px;
+    margin-top: 50px;
   }
 
   .project-card {
@@ -230,34 +183,13 @@ const categories = projects.categories.filter((category) => usedCategories.has(c
     background-color: var(--color-surface);
   }
 
-  .projects__grid:global(.is-animated) .project-card {
-    transition:
-      transform 0.4s ease,
-      opacity 0.4s ease;
-  }
-
   :global(:root[data-theme='light']) .project-card {
     background-color: var(--color-canvas-alt);
     box-shadow: inset 0 0 0 1px var(--color-border);
   }
 
-  .projects__grid:global(.is-enhanced) .project-card {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 48%;
-  }
-
   .project-card:global(.is-filtered-out) {
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  .projects__grid:global(.is-animated) .project-card:global(.is-filtered-out) {
-    transition:
-      transform 0.4s ease,
-      opacity 0.4s ease,
-      visibility 0s linear 0.4s;
+    display: none;
   }
 
   .project-card__media {
@@ -374,17 +306,9 @@ const categories = projects.categories.filter((category) => usedCategories.has(c
       font-size: 0.875rem;
     }
 
-    .projects__stage {
-      padding-top: 40px;
-    }
-
     .projects__grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: 30px;
-    }
-
-    .projects__grid:global(.is-enhanced) .project-card {
-      width: 100%;
+      margin-top: 40px;
     }
   }
 </style>

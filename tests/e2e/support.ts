@@ -35,7 +35,6 @@ export async function preparePage(page: Page, setup: PageSetup = {}): Promise<st
 export async function openPage(page: Page, path: string, setup: PageSetup = {}): Promise<string[]> {
   const problems = await preparePage(page, setup);
   await page.goto(path);
-  await page.waitForFunction(() => document.documentElement.classList.contains('is-loaded'));
   return problems;
 }
 

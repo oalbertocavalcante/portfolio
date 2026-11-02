@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import Preloader from '@/components/layout/Preloader.astro';
 import ScrollTopButton from '@/components/layout/ScrollTopButton.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
@@ -50,7 +49,6 @@ const repository = project.repository
   title={`${project.title} | ${content.meta.title}`}
   description={project.summary}
 >
-  <Preloader label={content.ui.loading} />
   <SiteHeader locale={locale} paths={paths} content={content} navigation={navigation} />
   <main id="main">
     <section class="project-intro" aria-labelledby="project-title">

@@ -69,8 +69,8 @@ if (info.location) {
 
 {items.length > 0 && (
   <ul class="contact-details list-reset" aria-label={info.label}>
-    {items.map((item, index) => (
-      <li class="contact-details__item" data-reveal data-reveal-delay={String(index + 2)}>
+    {items.map((item) => (
+      <li class="contact-details__item">
         <span class="contact-details__icon">
           <Icon name={item.icon} />
         </span>

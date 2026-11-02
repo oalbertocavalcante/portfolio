@@ -9,7 +9,6 @@ export const en = {
   },
   ui: {
     skipToContent: 'Skip to content',
-    loading: 'Loading',
     backToTop: 'Back to top',
     homeLink: 'Home',
     mainNavigation: 'Main navigation',

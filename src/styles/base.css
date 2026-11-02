@@ -9,6 +9,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-anchor: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--color-accent) var(--color-accent-deep);
 }

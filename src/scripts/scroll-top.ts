@@ -1,24 +1,15 @@
-import { scrollToPosition } from './smooth-scroll';
+import { scrollToPosition } from './anchor-scroll';
 
-const VISIBILITY_OFFSET = 50;
+const VISIBILITY_OFFSET = 600;
 
 const button = document.querySelector<HTMLButtonElement>('[data-scroll-top]');
-const path = button?.querySelector<SVGPathElement>('[data-scroll-top-path]');
 
-if (button && path) {
-  const length = path.getTotalLength();
-  path.style.strokeDasharray = `${length} ${length}`;
-  path.style.strokeDashoffset = `${length}`;
-
+if (button) {
   let frame = 0;
 
   const update = (): void => {
     frame = 0;
-    const scrolled = window.scrollY;
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollable > 0 ? Math.min(scrolled / scrollable, 1) : 0;
-    path.style.strokeDashoffset = `${length - progress * length}`;
-    button.classList.toggle('is-visible', scrolled >= VISIBILITY_OFFSET);
+    button.classList.toggle('is-visible', window.scrollY >= VISIBILITY_OFFSET);
   };
 
   window.addEventListener(

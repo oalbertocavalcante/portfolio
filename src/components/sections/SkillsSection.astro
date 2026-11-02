@@ -35,8 +35,8 @@ skills.items.forEach((skill) => {
         class="skills__heading"
       />
       <ul class="skills__list list-reset">
-        {skills.items.map((skill, index) => (
-          <li class="skill" data-reveal data-reveal-delay={String(Math.min(index + 3, 9))}>
+        {skills.items.map((skill) => (
+          <li class="skill">
             <div class="skill__card">
               <Icon name={skill.icon} class="skill__icon" />
               <p class="skill__level">{`${skill.level}%`}</p>

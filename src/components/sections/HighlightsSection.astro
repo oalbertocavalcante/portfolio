@@ -29,9 +29,9 @@ const headingId = 'highlights-title';
         title={highlights.title}
       />
       <ul class="highlights__grid list-reset">
-        {highlights.items.map((item, index) => (
+        {highlights.items.map((item) => (
           <li class="highlights__item">
-            <article class="highlight-card" data-reveal data-reveal-delay={String(4 + index)}>
+            <article class="highlight-card">
               <span class="highlight-card__icon">
                 <Icon name={item.icon} />
               </span>

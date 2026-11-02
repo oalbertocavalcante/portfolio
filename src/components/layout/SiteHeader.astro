@@ -116,7 +116,7 @@ const homeHref = localePath(locale);
 
 <style>
   .site-header {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     z-index: 100;
@@ -132,15 +132,9 @@ const homeHref = localePath(locale);
   }
 
   .site-header.is-sticky {
-    position: fixed;
     padding: 10px 0;
     background-color: var(--color-header-sticky);
-    box-shadow: 0 0 30px var(--color-glow);
-    animation: header-enter 1s both;
-  }
-
-  .site-header.is-leaving {
-    animation: header-leave 0.5s forwards;
+    box-shadow: 0 1px 0 var(--color-border);
   }
 
   .site-header__inner {
@@ -353,41 +347,6 @@ const homeHref = localePath(locale);
     margin-top: 10px;
   }
 
-  @keyframes header-enter {
-    0% {
-      opacity: 0;
-      transform: translateY(-100%);
-    }
-
-    60% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    80% {
-      transform: translateY(-10px);
-    }
-
-    100% {
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes header-leave {
-    0% {
-      transform: translateY(0);
-    }
-
-    30% {
-      transform: translateY(6px);
-    }
-
-    100% {
-      opacity: 0;
-      transform: translateY(-100%);
-    }
-  }
-
   @media (max-width: 1399.98px) {
     .site-header__menu {
       column-gap: 30px;
@@ -478,13 +437,6 @@ const homeHref = localePath(locale);
 
     .site-header__panel-preferences {
       display: flex;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .site-header.is-sticky,
-    .site-header.is-leaving {
-      animation: none;
     }
   }
 </style>
