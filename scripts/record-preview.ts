@@ -9,7 +9,7 @@ import { siteConfig } from '../src/config/site.ts';
 const PORT = 4330;
 const VIEWPORT = { width: 1280, height: 720 };
 const SCALE = 0.75;
-const SCROLL_STEP = 320;
+const SCROLL_STEP = 420;
 const TRANSPARENT_INDEX = 255;
 const DITHER_STRENGTH = 10;
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -48,16 +48,16 @@ async function sectionTop(page: Page, section: string): Promise<number> {
 
 async function tour(page: Page, baseUrl: string): Promise<void> {
   await page.goto(baseUrl);
-  await captureFor(page, 4200, 150);
-  await page.waitForTimeout(1200);
+  await captureFor(page, 1800, 120);
+  await page.waitForTimeout(600);
   await capture(page, 1600);
 
   const pending = new Set(['projects', 'faq']);
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let offset = 0; offset < height - VIEWPORT.height; offset += SCROLL_STEP) {
     await page.mouse.wheel(0, SCROLL_STEP);
-    await page.waitForTimeout(700);
-    await capture(page, 260);
+    await page.waitForTimeout(150);
+    await capture(page, 220);
 
     if (pending.has('projects') && (await sectionTop(page, 'projects')) < 0) {
       pending.delete('projects');
@@ -90,7 +90,7 @@ async function tour(page: Page, baseUrl: string): Promise<void> {
     page.waitForURL(/\/en\//),
     page.locator('[data-language-link]').first().click(),
   ]);
-  await page.waitForTimeout(5500);
+  await page.waitForTimeout(2000);
   await capture(page, 2200);
 }
 
