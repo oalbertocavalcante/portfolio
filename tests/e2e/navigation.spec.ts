@@ -83,6 +83,14 @@ test('tema escolhido persiste após recarregar', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
+test('script de tema embutido executa sem violar a CSP', async ({ page }) => {
+  const problems = await openPage(page, pages.pt, { theme: 'light' });
+  await expect(page.locator('html')).toHaveClass(/has-js/);
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('[data-activity-grid]')).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
 test('link para pular conteúdo leva ao conteúdo principal', async ({ page }) => {
   await openPage(page, pages.pt);
   await page.keyboard.press('Tab');

@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import textFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import themeInit from '@/scripts/theme-init.js?raw';
 import { siteConfig } from '@/config/site';
 import { getContent } from '@/data';
 import { defaultLocale, localeSettings, locales, type Locale } from '@/i18n/locales';
@@ -67,7 +68,7 @@ const structuredData = JSON.stringify(person).replace(/</g, '\\u003c');
     <meta name="twitter:card" content="summary" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
-    <script is:inline src={assetPath('theme-init.js')}></script>
+    <script is:inline set:html={themeInit} />
     <script type="application/ld+json" is:inline set:html={structuredData} />
   </head>
   <body>

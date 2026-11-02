@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 import { pages } from './support';
 
@@ -19,6 +20,14 @@ for (const [name, path] of Object.entries(documents)) {
     expect(html, 'sem manipuladores de evento inline').not.toMatch(/\son[a-z]+="/i);
     expect(html, 'sem campo de arquivo').not.toMatch(/type="file"/i);
     expect(html).toContain('name="referrer" content="strict-origin-when-cross-origin"');
+
+    const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(
+      (match) => match[1] ?? '',
+    );
+    for (const source of inlineScripts) {
+      const digest = createHash('sha256').update(source).digest('base64');
+      expect(csp, 'script embutido autorizado por hash').toContain(`sha256-${digest}`);
+    }
 
     const scripts = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/gi)].map(
       (match) => match[1] ?? '',

@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { siteConfig } from './src/config/site';
@@ -7,6 +9,10 @@ const formOrigin = siteConfig.contact.formEndpoint
   ? new URL(siteConfig.contact.formEndpoint).origin
   : '';
 const turnstileEnabled = Boolean(siteConfig.contact.turnstileSiteKey);
+
+const themeInitDigest = createHash('sha256')
+  .update(readFileSync(new URL('./src/scripts/theme-init.js', import.meta.url)))
+  .digest('base64');
 
 const sources = (...values: string[]): string => values.filter(Boolean).join(' ');
 
@@ -54,6 +60,7 @@ export default defineConfig({
       ],
       scriptDirective: {
         resources: turnstileEnabled ? ["'self'", TURNSTILE_ORIGIN] : ["'self'"],
+        hashes: [`sha256-${themeInitDigest}`],
       },
     },
   },
