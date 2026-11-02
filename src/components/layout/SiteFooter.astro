@@ -1,5 +1,6 @@
 ---
 import BrandMark from '@/components/ui/BrandMark.astro';
+import SocialLinks from '@/components/ui/SocialLinks.astro';
 import { siteConfig } from '@/config/site';
 import type { NavigationItem, SiteContent } from '@/data/types';
 import type { Locale } from '@/i18n/locales';
@@ -12,130 +13,125 @@ interface Props {
 }
 
 const { locale, content, navigation } = Astro.props;
-const { footer, anchors, ui } = content;
+const { footer, anchors, ui, meta, hero } = content;
 const year = new Date().getFullYear();
 const homeHref = localePath(locale);
 ---
 
 <footer class="site-footer">
-  <div class="container site-footer__inner">
-    <a
-      class="site-footer__brand"
-      href={homeHref}
-      aria-label={`${siteConfig.owner.name} - ${ui.homeLink}`}
-    >
-      <BrandMark class="site-footer__mark" />
-    </a>
+  <div class="container-wide">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a
+          class="site-footer__brand"
+          href={homeHref}
+          aria-label={`${siteConfig.owner.name} - ${ui.homeLink}`}
+        >
+          <BrandMark />
+        </a>
+        <div>
+          <p class="site-footer__name">{siteConfig.owner.name}</p>
+          <p class="site-footer__role">{meta.jobTitle}</p>
+        </div>
+      </div>
 
-    {navigation.length > 0 && (
-      <nav aria-label={footer.navigationLabel}>
-        <ul class="site-footer__menu list-reset">
-          {navigation.map((item) => (
-            <li>
-              <a href={`${homeHref}#${anchors[item.section]}`} data-scroll-link>
-                {`${item.label}.`}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    )}
+      {navigation.length > 0 && (
+        <nav aria-label={footer.navigationLabel}>
+          <ul class="site-footer__menu list-reset">
+            {navigation.map((item) => (
+              <li>
+                <a href={`${homeHref}#${anchors[item.section]}`} data-scroll-link>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
 
-    <p class="site-footer__copyright">
-      {`© ${year} `}
-      <span class="site-footer__owner">{siteConfig.owner.name}</span>
-      {`. ${footer.rights}`}
-    </p>
+    <div class="site-footer__bottom">
+      <p class="site-footer__copyright">{`© ${year} ${siteConfig.owner.name}. ${footer.rights}`}</p>
+      <SocialLinks label={hero.socialLabel} />
+    </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
     --color-heading: var(--color-on-footer);
+    --color-accent: var(--color-footer-accent);
+    --color-on-accent: var(--color-footer);
 
-    padding: 50px 0 20px;
+    padding: clamp(2.5rem, 2rem + 2vw, 4rem) 0 28px;
     background-color: var(--color-footer);
     color: var(--color-on-footer);
   }
 
-  .site-footer__inner {
-    text-align: center;
+  .site-footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px 48px;
+    padding-bottom: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-on-footer) 18%, transparent);
+  }
+
+  .site-footer__identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
   }
 
   .site-footer__brand {
     display: inline-flex;
-    margin-bottom: 35px;
-    border-radius: 16px;
+    border-radius: 12px;
   }
 
-  .site-footer :global(.site-footer__mark) {
-    width: 75px;
-    height: 75px;
+  .site-footer__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: var(--fw-semibold);
+    line-height: 1.3;
+  }
+
+  .site-footer__role {
+    margin: 0;
+    font-size: var(--fs-small);
+    opacity: 0.8;
   }
 
   .site-footer__menu {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 35px;
-    margin-bottom: 27px;
+    gap: 10px 28px;
   }
 
   .site-footer__menu a {
-    position: relative;
     font-size: var(--fs-button);
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-medium);
     color: var(--color-on-footer);
   }
 
-  .site-footer__menu a::before {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    border-radius: 4px;
-    background: linear-gradient(
-      260deg,
-      var(--color-accent-deep) 0%,
-      var(--color-footer-accent) 100%
-    );
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform var(--duration-fast) ease-in-out;
+  .site-footer__menu a:hover,
+  .site-footer__menu a:focus-visible {
+    color: var(--color-footer-accent);
   }
 
-  .site-footer__menu a:hover::before,
-  .site-footer__menu a:focus-visible::before {
-    transform: scaleX(1);
-    transform-origin: left;
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 24px;
   }
 
   .site-footer__copyright {
     margin: 0;
-    font-size: var(--fs-button);
-    font-weight: var(--fw-light);
-    color: var(--color-footer-accent);
-  }
-
-  .site-footer__owner {
-    font-weight: var(--fw-medium);
-  }
-
-  @media (max-width: 767.98px) {
-    .site-footer {
-      padding: 60px 0 20px;
-    }
-
-    .site-footer__menu {
-      gap: 10px 15px;
-      margin-bottom: 25px;
-    }
-
-    .site-footer__copyright {
-      font-size: 0.875rem;
-    }
+    font-size: var(--fs-small);
+    opacity: 0.8;
   }
 </style>
