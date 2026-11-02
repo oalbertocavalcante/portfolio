@@ -91,6 +91,12 @@
   --color-field: var(--palette-gray-950);
   --color-danger: var(--palette-red-400);
 
+  --activity-0: #161b22;
+  --activity-1: #0e4429;
+  --activity-2: #006d32;
+  --activity-3: #26a641;
+  --activity-4: #39d353;
+
   --gradient-emphasis: linear-gradient(
     260deg,
     var(--color-accent-deep) 0%,
@@ -124,4 +130,10 @@
   --color-header-sticky: var(--palette-gray-50);
   --color-field: var(--palette-gray-50);
   --color-danger: var(--palette-red-600);
+
+  --activity-0: #ebedf0;
+  --activity-1: #9be9a8;
+  --activity-2: #40c463;
+  --activity-3: #30a14e;
+  --activity-4: #216e39;
 }

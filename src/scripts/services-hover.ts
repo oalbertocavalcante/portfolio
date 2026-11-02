@@ -31,5 +31,4 @@ lists.forEach((list) => {
   };
 
   new ResizeObserver(sync).observe(list);
-  sync();
 });

@@ -25,5 +25,5 @@ if (button) {
     document.querySelector<HTMLElement>('[data-site-header] a')?.focus({ preventScroll: true });
   });
 
-  update();
+  frame = window.requestAnimationFrame(update);
 }

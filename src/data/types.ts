@@ -45,6 +45,8 @@ export interface HeroContent {
   eyebrow: string;
   title: string;
   description: string;
+  contactLabel: string;
+  projectsLabel: string;
   resumeLabel: string;
   imageAlt: string;
   socialLabel: string;

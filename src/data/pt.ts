@@ -2,10 +2,10 @@ import type { SiteContent } from './types';
 
 export const pt = {
   meta: {
-    title: 'Alberto Cavalcante | Portfólio',
+    title: 'Alberto Cavalcante | Engenharia de Software',
     description:
-      'Portfólio de Alberto Cavalcante: projetos, experiências, formação e habilidades em desenvolvimento de software.',
-    jobTitle: 'Desenvolvedor de Software',
+      'Alberto Cavalcante, engenheiro de software: arquitetura, back-end e segurança para sistemas que precisam crescer sem perder confiabilidade.',
+    jobTitle: 'Engenheiro de Software',
   },
   ui: {
     skipToContent: 'Pular para o conteúdo',
@@ -40,22 +40,24 @@ export const pt = {
     { section: 'contact', label: 'Contato' },
   ],
   header: {
-    ctaLabel: 'Fale comigo',
+    ctaLabel: 'Entrar em contato',
     ctaSection: 'contact',
   },
   hero: {
-    eyebrow: 'Alberto Cavalcante',
-    title: 'Desenvolvedor\nde Software',
+    eyebrow: 'Alberto Cavalcante, engenheiro de software',
+    title: 'Engenharia de software feita para durar.',
     description:
-      'Transformo problemas complexos em soluções de software claras, seguras e bem construídas.',
+      'Arquitetura, back-end e segurança para sistemas que precisam crescer sem perder confiabilidade.',
+    contactLabel: 'Iniciar uma conversa',
+    projectsLabel: 'Ver projetos',
     resumeLabel: 'Baixar currículo',
     imageAlt: 'Foto de Alberto Cavalcante',
     socialLabel: 'Redes sociais',
   },
   stats: [
-    { value: '3', label: 'Anos de\nexperiência' },
-    { value: '20', suffix: '+', label: 'Projetos\nconcluídos' },
-    { value: '10', suffix: '+', label: 'Tecnologias\ndominadas' },
+    { value: '3', label: 'Anos de\natuação' },
+    { value: '20', suffix: '+', label: 'Projetos\nentregues' },
+    { value: '10', suffix: '+', label: 'Tecnologias\nem uso' },
     { value: '5', label: 'Certificações\nobtidas' },
   ],
   roles: [

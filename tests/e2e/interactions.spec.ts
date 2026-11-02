@@ -34,6 +34,32 @@ test('perguntas frequentes mantêm apenas uma resposta aberta', async ({ page })
   await expect(items.nth(2)).not.toHaveAttribute('open', '');
 });
 
+for (const reducedMotion of [true, false]) {
+  test(`grade de atividade é pintada com movimento reduzido = ${reducedMotion}`, async ({
+    page,
+  }) => {
+    await openPage(page, pages.pt, { reducedMotion });
+    const grid = page.locator('[data-activity-grid]');
+    await expect(grid).toBeVisible();
+    await expect
+      .poll(
+        () =>
+          grid.evaluate((canvas: HTMLCanvasElement) => {
+            const context = canvas.getContext('2d');
+            if (!context || !canvas.width) return 0;
+            const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+            let painted = 0;
+            for (let index = 3; index < data.length; index += 4) {
+              if (data[index]) painted += 1;
+            }
+            return painted / (canvas.width * canvas.height);
+          }),
+        { timeout: 5000 },
+      )
+      .toBeGreaterThan(0.3);
+  });
+}
+
 test('contadores exibem os valores finais', async ({ page }) => {
   await openPage(page, pages.pt);
   const counters = page.locator('[data-stat-counter]');

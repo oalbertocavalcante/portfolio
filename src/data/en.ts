@@ -2,10 +2,10 @@ import type { SiteContent } from './types';
 
 export const en = {
   meta: {
-    title: 'Alberto Cavalcante | Portfolio',
+    title: 'Alberto Cavalcante | Software Engineering',
     description:
-      'Portfolio of Alberto Cavalcante: projects, experience, education and skills in software development.',
-    jobTitle: 'Software Developer',
+      'Alberto Cavalcante, software engineer: architecture, back-end and security for systems that need to grow without losing reliability.',
+    jobTitle: 'Software Engineer',
   },
   ui: {
     skipToContent: 'Skip to content',
@@ -40,21 +40,24 @@ export const en = {
     { section: 'contact', label: 'Contact' },
   ],
   header: {
-    ctaLabel: "Let's talk",
+    ctaLabel: 'Get in touch',
     ctaSection: 'contact',
   },
   hero: {
-    eyebrow: 'Alberto Cavalcante',
-    title: 'Software\nDeveloper',
-    description: 'I turn complex problems into clear, secure and well-crafted software solutions.',
+    eyebrow: 'Alberto Cavalcante, software engineer',
+    title: 'Software engineering built to last.',
+    description:
+      'Architecture, back-end and security for systems that need to grow without losing reliability.',
+    contactLabel: 'Start a conversation',
+    projectsLabel: 'View projects',
     resumeLabel: 'Download resume',
     imageAlt: 'Photo of Alberto Cavalcante',
     socialLabel: 'Social networks',
   },
   stats: [
-    { value: '3', label: 'Years of\nexperience' },
-    { value: '20', suffix: '+', label: 'Completed\nprojects' },
-    { value: '10', suffix: '+', label: 'Mastered\ntechnologies' },
+    { value: '3', label: 'Years of\npractice' },
+    { value: '20', suffix: '+', label: 'Projects\ndelivered' },
+    { value: '10', suffix: '+', label: 'Technologies\nin use' },
     { value: '5', label: 'Earned\ncertifications' },
   ],
   roles: [

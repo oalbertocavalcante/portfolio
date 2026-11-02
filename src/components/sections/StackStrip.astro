@@ -1,0 +1,136 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import type { SkillItem } from '@/data/types';
+
+interface Props {
+  label: string;
+  items: SkillItem[];
+}
+
+const MIN_ITEMS_PER_GROUP = 18;
+
+const { label, items } = Astro.props;
+const repetitions = Math.ceil(MIN_ITEMS_PER_GROUP / Math.max(items.length, 1));
+const sequence = Array.from({ length: repetitions }, () => items).flat();
+const groups = [0, 1];
+---
+
+{items.length > 0 && (
+  <div class="stack-strip" data-overflow-allowed>
+    <p class="stack-strip__label">{label}</p>
+    <div class="stack-strip__viewport" aria-hidden="true">
+      <div class="stack-strip__track">
+        {groups.map(() => (
+          <ul class="stack-strip__group list-reset">
+            {sequence.map((item) => (
+              <li class="stack-strip__item">
+                <Icon name={item.icon} class="stack-strip__icon" />
+                <span>{item.name}</span>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+
+<style>
+  .stack-strip {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 26px 0 26px max(15px, calc((100vw - 1296px) / 2));
+    border-block: 1px solid var(--color-border);
+    background-color: var(--color-band);
+  }
+
+  .stack-strip__label {
+    flex: 0 0 170px;
+    margin: 0;
+    font-size: var(--fs-small);
+    line-height: 1.35;
+    color: var(--color-text-muted);
+  }
+
+  .stack-strip__viewport {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .stack-strip__viewport::before,
+  .stack-strip__viewport::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 80px;
+    pointer-events: none;
+  }
+
+  .stack-strip__viewport::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--color-band), transparent);
+  }
+
+  .stack-strip__viewport::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--color-band), transparent);
+  }
+
+  .stack-strip__track {
+    display: flex;
+    width: max-content;
+    animation: stack-strip-scroll 60s linear infinite;
+  }
+
+  .stack-strip__group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .stack-strip__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 52px;
+    font-weight: var(--fw-medium);
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--color-heading);
+  }
+
+  .stack-strip__item :global(.stack-strip__icon) {
+    font-size: 26px;
+  }
+
+  @keyframes stack-strip-scroll {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .stack-strip {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+      padding: 22px 0;
+    }
+
+    .stack-strip__label {
+      flex: none;
+      padding-inline: 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stack-strip__track {
+      animation: none;
+    }
+  }
+</style>

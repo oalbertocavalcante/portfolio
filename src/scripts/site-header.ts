@@ -99,5 +99,5 @@ if (header) {
   window.addEventListener('anchor:navigate', () => setMenu(false, false));
 
   observeSections();
-  updateSticky();
+  frame = window.requestAnimationFrame(updateSticky);
 }

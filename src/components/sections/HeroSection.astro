@@ -22,7 +22,9 @@ const resumeFile = siteConfig.resume[locale];
 <PageSection section="intro" anchor={anchors.intro} labelledBy="hero-title" class="hero">
   <div class="container hero__intro">
     <p class="hero__eyebrow">{hero.eyebrow}</p>
-    <h1 class="hero__title" id="hero-title">{hero.title}</h1>
+    <h1 class="hero__title" id="hero-title">
+      {hero.title}
+    </h1>
     <p class="hero__lead">{hero.description}</p>
     <div class="hero__actions">
       <ButtonLink href={`#${anchors.contact}`} icon="bi:arrow-right" data-scroll-link>
