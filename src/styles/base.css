@@ -9,9 +9,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  overflow-anchor: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-accent) var(--color-accent-deep);
+  scrollbar-color: var(--color-border) transparent;
 }
 
 html,
@@ -27,23 +26,11 @@ body {
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   font-weight: var(--fw-regular);
-  line-height: 1.5;
+  line-height: 1.65;
   color: var(--color-text);
   background-color: var(--color-canvas);
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-  background: var(--color-accent-deep);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-accent);
-  border-radius: 1ex;
 }
 
 ::selection {
@@ -57,9 +44,10 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-sans);
-  font-weight: var(--fw-bold);
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   color: var(--color-heading);
   margin-bottom: 15px;
 }
@@ -144,7 +132,7 @@ img {
 }
 
 [data-section] {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 72px;
 }
 
 .container {

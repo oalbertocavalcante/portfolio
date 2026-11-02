@@ -9,31 +9,14 @@ interface Props {
   eyebrow?: string | undefined;
   icon?: IconName | undefined;
   variant?: 'gradient' | 'eyebrow';
-  align?: 'center' | 'start';
+  align?: 'split' | 'center' | 'start';
   class?: string;
 }
 
-const {
-  id,
-  title,
-  description,
-  eyebrow,
-  icon,
-  variant = 'gradient',
-  align = 'center',
-  class: className,
-} = Astro.props;
+const { id, title, description, icon, align = 'split', class: className } = Astro.props;
 ---
 
-<header
-  class:list={[
-    'section-heading',
-    `section-heading--${variant}`,
-    `section-heading--${align}`,
-    className,
-  ]}
->
-  {eyebrow && <p class="section-heading__eyebrow">{eyebrow}</p>}
+<header class:list={['section-heading', `section-heading--${align}`, className]}>
   <h2 class="section-heading__title" id={id}>
     {icon && <Icon name={icon} class="section-heading__icon" />}
     <span class="section-heading__text">{title}</span>
@@ -42,80 +25,48 @@ const {
 </header>
 
 <style>
-  .section-heading--center {
-    max-width: 660px;
-    margin-inline: auto;
-    text-align: center;
+  .section-heading {
+    margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
   }
 
   .section-heading__title {
     margin-bottom: 0;
-  }
-
-  .section-heading--gradient .section-heading__title {
-    display: inline-flex;
-    align-items: center;
-    gap: 15px;
     font-size: var(--fs-section-title);
-  }
-
-  .section-heading--gradient .section-heading__text {
-    background-image: var(--gradient-title);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    text-wrap: balance;
   }
 
   .section-heading__title :global(.section-heading__icon) {
-    color: var(--color-accent);
-    font-size: 0.8em;
+    display: none;
   }
 
   .section-heading__description {
-    margin: 15px 0 0;
+    margin: 18px 0 0;
+    max-width: 46ch;
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--color-text-muted);
   }
 
-  .section-heading--eyebrow {
-    margin-bottom: 60px;
+  .section-heading--center {
+    max-width: 780px;
+    margin-inline: auto;
+    text-align: center;
   }
 
-  .section-heading__eyebrow {
-    margin-bottom: 20px;
-    font-size: 0.875rem;
-    font-weight: var(--fw-semibold);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--color-accent);
+  .section-heading--center .section-heading__description {
+    margin-inline: auto;
   }
 
-  .section-heading--eyebrow .section-heading__title {
-    font-size: 2.75rem;
-    font-weight: var(--fw-semibold);
-  }
-
-  @media (max-width: 1199.98px) {
-    .section-heading--eyebrow .section-heading__title {
-      font-size: 2.5rem;
-    }
-  }
-
-  @media (max-width: 991.98px) {
-    .section-heading--eyebrow {
-      margin-bottom: 40px;
+  @media (min-width: 992px) {
+    .section-heading--split {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: 48px;
+      align-items: end;
     }
 
-    .section-heading--eyebrow .section-heading__title {
-      font-size: 2.375rem;
-    }
-  }
-
-  @media (max-width: 575.98px) {
-    .section-heading__eyebrow {
-      margin-bottom: 15px;
-    }
-
-    .section-heading--eyebrow .section-heading__title {
-      font-size: 2rem;
+    .section-heading--split .section-heading__description {
+      margin-top: 0;
     }
   }
 </style>

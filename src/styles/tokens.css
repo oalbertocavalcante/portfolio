@@ -33,9 +33,8 @@
 :root {
   color-scheme: dark;
 
-  --font-sans: 'Sora', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Russo One', var(--font-sans);
-  --font-numeric: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', var(--font-sans);
 
   --fw-light: 300;
   --fw-regular: 400;
@@ -43,24 +42,27 @@
   --fw-semibold: 600;
   --fw-bold: 700;
 
-  --fs-body: 1rem;
-  --fs-lead: 1.25rem;
+  --fs-small: 0.875rem;
+  --fs-body: 1.0625rem;
+  --fs-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   --fs-button: 0.9375rem;
-  --fs-h1: 4.0625rem;
-  --fs-h2: 2.8125rem;
-  --fs-h3: 1.875rem;
-  --fs-h4: 1.5rem;
-  --fs-h5: 1.375rem;
-  --fs-h6: 1.125rem;
-  --fs-section-title: 2.8125rem;
+  --fs-h1: clamp(2.875rem, 1.1rem + 7.4vw, 7rem);
+  --fs-h2: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
+  --fs-h4: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --fs-h5: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --fs-h6: 1.0625rem;
+  --fs-section-title: var(--fs-h2);
 
-  --space-section: 7.5rem;
+  --space-section: clamp(4.5rem, 2.75rem + 7vw, 9rem);
   --gutter: 0.75rem;
   --radius-pill: 3.125rem;
+  --radius-lg: 1.5rem;
+  --radius-md: 0.875rem;
 
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --duration-fast: 0.3s;
-  --duration-base: 0.4s;
+  --duration-fast: 0.15s;
+  --duration-base: 0.2s;
 
   --color-canvas: var(--palette-gray-950);
   --color-canvas-alt: var(--palette-gray-900);
@@ -89,13 +91,6 @@
   --color-field: var(--palette-gray-950);
   --color-danger: var(--palette-red-400);
 
-  --gradient-title: linear-gradient(to right, var(--color-accent) 0%, var(--color-heading) 100%);
-  --gradient-button: linear-gradient(
-    to right,
-    var(--color-accent) 0%,
-    var(--color-accent-strong) 51%,
-    var(--color-accent) 100%
-  );
   --gradient-emphasis: linear-gradient(
     260deg,
     var(--color-accent-deep) 0%,
@@ -129,43 +124,4 @@
   --color-header-sticky: var(--palette-gray-50);
   --color-field: var(--palette-gray-50);
   --color-danger: var(--palette-red-600);
-
-  --gradient-button: linear-gradient(
-    to right,
-    var(--color-accent-emphasis) 0%,
-    var(--color-accent-strong) 51%,
-    var(--color-accent-emphasis) 100%
-  );
-}
-
-@media (max-width: 1199.98px) {
-  :root {
-    --fs-section-title: 2.5rem;
-  }
-}
-
-@media (max-width: 991.98px) {
-  :root {
-    --fs-h1: 3.125rem;
-    --fs-h2: 2.5rem;
-    --fs-h3: 1.5625rem;
-    --fs-h4: 1.375rem;
-    --fs-h5: 1.25rem;
-    --fs-h6: 1rem;
-    --fs-section-title: 2.1875rem;
-    --space-section: 6.25rem;
-  }
-}
-
-@media (max-width: 767.98px) {
-  :root {
-    --fs-h1: 2.5rem;
-    --fs-h2: 2.1875rem;
-    --fs-h3: 1.375rem;
-    --fs-h4: 1.25rem;
-    --fs-h5: 1.125rem;
-    --fs-h6: 0.9375rem;
-    --fs-section-title: 1.875rem;
-    --space-section: 5rem;
-  }
 }

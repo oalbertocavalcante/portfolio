@@ -1,0 +1,35 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<canvas class:list={['activity-grid', className]} data-activity-grid aria-hidden="true"></canvas>
+
+<script>
+  import '@/scripts/activity-grid';
+</script>
+
+<style>
+  .activity-grid {
+    --activity-cell: 22;
+    --activity-gap: 5;
+
+    display: block;
+    width: 100%;
+    height: calc((var(--activity-cell) * 7 + var(--activity-gap) * 6) * 1px);
+  }
+
+  :global(html:not(.has-js)) .activity-grid {
+    display: none;
+  }
+
+  @media (max-width: 767.98px) {
+    .activity-grid {
+      --activity-cell: 13;
+      --activity-gap: 4;
+    }
+  }
+</style>

@@ -64,7 +64,8 @@ const spoken = `${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}`;
 
   .stat__value {
     display: inline-flex;
-    font-family: var(--font-numeric);
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
     line-height: 1.1;
   }
 

@@ -1,11 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import PageSection from '@/components/layout/PageSection.astro';
+import ActivityGrid from '@/components/ui/ActivityGrid.astro';
 import ButtonLink from '@/components/ui/ButtonLink.astro';
 import SocialLinks from '@/components/ui/SocialLinks.astro';
 import StatCounter from '@/components/ui/StatCounter.astro';
 import { siteConfig } from '@/config/site';
-import { media } from '@/data/media';
 import type { SiteContent } from '@/data/types';
 import type { Locale } from '@/i18n/locales';
 import { assetPath } from '@/i18n/routes';
@@ -16,58 +15,46 @@ interface Props {
 }
 
 const { locale, content } = Astro.props;
-const { hero, stats, anchors } = content;
+const { hero, stats, anchors, projects } = content;
 const resumeFile = siteConfig.resume[locale];
-const titleLines = hero.title.split('\n');
 ---
 
 <PageSection section="intro" anchor={anchors.intro} labelledBy="hero-title" class="hero">
-  <div class="container">
-    <div class="hero__grid">
-      <p class="hero__eyebrow">{hero.eyebrow}</p>
-      <h1 class="hero__title" id="hero-title">
-        {titleLines.map((line, index) => (
-          <>
-            {index > 0 && <br />}
-            {line}
-          </>
-        ))}
-      </h1>
-      <div class="hero__media">
-        <Image
-          src={media.profile}
-          alt={hero.imageAlt}
-          widths={[438, 876]}
-          sizes="(min-width: 768px) 438px, 80vw"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
-      <p class="hero__lead">{hero.description}</p>
-      <div class="hero__actions">
-        {resumeFile && (
-          <ButtonLink
-            href={assetPath(resumeFile)}
-            variant="outline"
-            icon="bi:download"
-            class="hero__resume"
-            download
-          >
-            {hero.resumeLabel}
-          </ButtonLink>
-        )}
-        <SocialLinks label={hero.socialLabel} />
-      </div>
+  <div class="container hero__intro">
+    <p class="hero__eyebrow">{hero.eyebrow}</p>
+    <h1 class="hero__title" id="hero-title">{hero.title}</h1>
+    <p class="hero__lead">{hero.description}</p>
+    <div class="hero__actions">
+      <ButtonLink href={`#${anchors.contact}`} icon="bi:arrow-right" data-scroll-link>
+        {hero.contactLabel}
+      </ButtonLink>
+      {projects.items.length > 0 && (
+        <ButtonLink href={`#${anchors.projects}`} variant="outline" data-scroll-link>
+          {hero.projectsLabel}
+        </ButtonLink>
+      )}
+      {resumeFile && (
+        <ButtonLink href={assetPath(resumeFile)} variant="outline" icon="bi:download" download>
+          {hero.resumeLabel}
+        </ButtonLink>
+      )}
     </div>
-
-    <ul class="hero__stats list-reset">
-      {stats.map((stat) => (
-        <li class="hero__stat">
-          <StatCounter stat={stat} />
-        </li>
-      ))}
-    </ul>
+    <SocialLinks label={hero.socialLabel} class="hero__social" />
   </div>
+
+  <ActivityGrid class="hero__activity" />
+
+  {stats.length > 0 && (
+    <div class="container">
+      <ul class="hero__stats list-reset">
+        {stats.map((stat) => (
+          <li class="hero__stat">
+            <StatCounter stat={stat} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
 </PageSection>
 
 <script>
@@ -78,243 +65,124 @@ const titleLines = hero.title.split('\n');
   .hero {
     z-index: 1;
     overflow: hidden;
-    padding: 200px 0 50px;
+    padding: clamp(8rem, 5rem + 7vw, 11rem) 0 clamp(3rem, 2rem + 2vw, 4.5rem);
   }
 
   .hero::before {
     content: '';
     position: absolute;
-    top: -400px;
-    right: -400px;
+    top: -560px;
+    left: 50%;
     z-index: -1;
-    width: 800px;
-    height: 800px;
-    border-radius: 50%;
-    background: radial-gradient(
-      closest-side,
-      color-mix(in srgb, var(--color-accent) 34%, transparent),
-      transparent
-    );
-    pointer-events: none;
-  }
-
-  .hero__grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 1fr repeat(4, auto) 1fr;
-    grid-template-areas:
-      '. media'
-      'eyebrow media'
-      'title media'
-      'lead media'
-      'actions media'
-      '. media';
-    column-gap: 24px;
-  }
-
-  .hero__eyebrow {
-    grid-area: eyebrow;
-    margin-bottom: 10px;
-    font-size: 2.25rem;
-    font-weight: var(--fw-bold);
-    line-height: 1.5;
-    color: var(--color-heading);
-  }
-
-  .hero__title {
-    grid-area: title;
-    font-size: 4.0625rem;
-    background-image: var(--gradient-title);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .hero__lead {
-    grid-area: lead;
-    max-width: 550px;
-    margin-bottom: 0;
-    font-size: var(--fs-lead);
-    font-weight: var(--fw-light);
-  }
-
-  .hero__actions {
-    grid-area: actions;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 25px;
-    margin-top: 50px;
-  }
-
-  .hero__actions :global(.hero__resume) {
-    gap: 6px;
-  }
-
-  .hero__actions :global(.hero__resume .button__icon) {
-    font-size: 17px;
-  }
-
-  .hero__actions:empty {
-    display: none;
-  }
-
-  .hero__media {
-    grid-area: media;
-    position: relative;
-    align-self: center;
-    width: 100%;
-    max-width: 438px;
-    margin-inline: auto;
-  }
-
-  .hero__media::before {
-    content: '';
-    position: absolute;
-    bottom: -240px;
-    left: -240px;
-    width: 520px;
-    height: 520px;
+    width: 1500px;
+    height: 1100px;
     border-radius: 50%;
     background: radial-gradient(
       closest-side,
       color-mix(in srgb, var(--color-accent) 16%, transparent),
       transparent
     );
+    transform: translateX(-50%);
     pointer-events: none;
   }
 
-  .hero__media :global(img) {
-    position: relative;
-    width: 100%;
-    border: 2px solid var(--color-accent-deep);
-    border-radius: 38px;
-    transform: rotate(4.29deg);
-    transition:
-      transform var(--duration-fast),
-      border-color var(--duration-fast);
+  .hero__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
-  .hero__media :global(img:hover) {
-    border-color: var(--color-accent);
-    transform: rotate(0);
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+    padding: 8px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+    line-height: 1.3;
+    color: var(--color-heading);
   }
 
-  :global(:root[data-theme='light']) .hero__media :global(img) {
-    border-color: var(--color-canvas-alt);
+  .hero__eyebrow::before {
+    content: '';
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background-color: var(--color-accent);
   }
 
-  :global(:root[data-theme='light']) .hero__media :global(img:hover) {
-    border-color: var(--color-accent);
+  .hero__title {
+    max-width: 1180px;
+    margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
+    font-size: var(--fs-h1);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .hero__lead {
+    max-width: 56ch;
+    margin-bottom: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    text-wrap: pretty;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .hero__intro :global(.hero__social) {
+    margin-top: 28px;
+  }
+
+  .hero :global(.hero__activity) {
+    margin-top: clamp(3rem, 2rem + 3.5vw, 5.5rem);
   }
 
   .hero__stats {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-    margin-top: 120px;
-    padding-inline: 3px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+    border-top: 1px solid var(--color-border);
   }
 
   .hero__stat {
-    width: 23%;
+    padding: 28px 24px 0;
+    border-left: 1px solid var(--color-border);
   }
 
-  @media (max-width: 1399.98px) {
-    .hero {
-      padding-top: 160px;
-    }
-
-    .hero__title {
-      font-size: 3.75rem;
-    }
-
-    .hero__stats {
-      gap: 25px;
-      margin-top: 50px;
-    }
-  }
-
-  @media (max-width: 1199.98px) {
-    .hero {
-      padding: 130px 0 30px;
-    }
-
-    .hero__eyebrow {
-      margin-bottom: 0;
-    }
-
-    .hero__title {
-      font-size: 3.125rem;
-    }
-
-    .hero__stats {
-      margin-top: 45px;
-    }
-
-    .hero__stat {
-      width: 48%;
-    }
-  }
-
-  @media (max-width: 991.98px) {
-    .hero__eyebrow {
-      font-size: 1.5625rem;
-    }
-
-    .hero__title {
-      font-size: 1.875rem;
-    }
-
-    .hero__actions {
-      gap: 30px;
-      margin-top: 30px;
-    }
+  .hero__stat:first-child {
+    padding-left: 0;
+    border-left: 0;
   }
 
   @media (max-width: 767.98px) {
-    .hero {
-      padding: 130px 0 80px;
-    }
-
-    .hero__grid {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: none;
-      grid-template-areas:
-        'eyebrow'
-        'title'
-        'media'
-        'lead'
-        'actions';
-    }
-
-    .hero__eyebrow {
-      font-size: 1.375rem;
-    }
-
-    .hero__title {
-      margin-bottom: 0;
-    }
-
-    .hero__media {
-      margin: 30px auto;
-      text-align: center;
-    }
-
-    .hero__media :global(img) {
-      max-width: 80%;
-      margin-inline: auto;
-    }
-
-    .hero__actions {
-      margin-top: 20px;
-    }
-
     .hero__stats {
-      gap: 30px 10px;
-      margin-top: 40px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero__stat {
+      padding: 24px 16px;
+    }
+
+    .hero__stat:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .hero__stat:nth-child(n + 3) {
+      border-top: 1px solid var(--color-border);
     }
   }
 </style>
