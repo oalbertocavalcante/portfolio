@@ -24,7 +24,7 @@ const headingId = 'contact-title';
   class="contact"
 >
   <div class="container-wide contact__grid">
-    <div class="contact__card">
+    <div class="contact__intro">
       <SectionHeading
         id={headingId}
         title={contact.title}
@@ -32,82 +32,51 @@ const headingId = 'contact-title';
         align="start"
         class="contact__heading"
       />
-      <ContactForm locale={locale} contact={contact} />
-    </div>
-    <div class="contact__details">
       <ContactDetails info={contact.info} />
+    </div>
+    <div class="contact__card">
+      <ContactForm locale={locale} contact={contact} />
     </div>
   </div>
 </PageSection>
 
 <style>
   .contact {
+    --fs-section-title: clamp(2rem, 1.5rem + 1.9vw, 3.25rem);
+
     padding: var(--space-section) 0;
   }
 
   .contact__grid {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 40px clamp(2.5rem, 1rem + 4vw, 5.5rem);
+  }
+
+  .contact__intro {
+    position: sticky;
+    top: 110px;
+  }
+
+  .contact__intro :global(.contact__heading) {
+    margin-bottom: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem);
   }
 
   .contact__card {
-    width: 48%;
-    padding: 50px;
-    border-radius: 12px;
+    padding: clamp(1.25rem, 0.75rem + 2vw, 3rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
     background-color: var(--color-surface);
   }
 
-  .contact :global(.contact__heading) {
-    margin-bottom: 50px;
-  }
-
-  .contact__details {
-    width: 40%;
-  }
-
-  @media (max-width: 1399.98px) {
-    .contact__card {
-      width: 56%;
-    }
-  }
-
-  @media (max-width: 1199.98px) {
-    .contact__grid {
-      gap: 25px;
-    }
-
-    .contact__card {
-      padding: 30px 20px;
-    }
-  }
-
   @media (max-width: 991.98px) {
-    .contact :global(.contact__heading) {
-      margin-bottom: 40px;
-    }
-  }
-
-  @media (max-width: 767.98px) {
     .contact__grid {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 50px;
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .contact__card,
-    .contact__details {
-      width: 100%;
-    }
-
-    .contact__card {
-      padding: 30px 15px;
-    }
-
-    .contact__details {
-      order: -1;
+    .contact__intro {
+      position: static;
     }
   }
 </style>
