@@ -31,7 +31,14 @@
 
 @font-face {
   font-family: 'Text Fallback';
-  font-weight: 200 800;
+  font-weight: 200 500;
   src: local('Arial'), local('ArialMT'), local('Roboto'), local('Helvetica');
   size-adjust: 102.2%;
+}
+
+@font-face {
+  font-family: 'Text Fallback';
+  font-weight: 600 800;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Helvetica Bold');
+  size-adjust: 99.5%;
 }
