@@ -35,8 +35,8 @@ export const siteConfig: SiteConfig = {
     turnstileSiteKey: '',
   },
   social: {
-    linkedin: '',
-    github: '',
+    linkedin: 'https://www.linkedin.com/in/albertoccavalcante/',
+    github: 'https://github.com/oalbertocavalcante',
   },
   resume: {
     pt: '',
