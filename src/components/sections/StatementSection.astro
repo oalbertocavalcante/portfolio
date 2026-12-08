@@ -1,7 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import { siteConfig } from '@/config/site';
-import { media } from '@/data/media';
 import type { SiteContent } from '@/data/types';
 
 interface Props {
@@ -9,7 +6,7 @@ interface Props {
 }
 
 const { content } = Astro.props;
-const { statement, hero, meta } = content;
+const { statement } = content;
 const textId = 'statement-text';
 ---
 
@@ -21,17 +18,6 @@ const textId = 'statement-text';
         <span class="statement__highlight">{statement.highlight}</span>
         {` ${statement.closing}`}
       </p>
-      <div class="statement__signature">
-        <Image
-          class="statement__photo"
-          src={media.profile}
-          alt={hero.imageAlt}
-          widths={[72, 144]}
-          sizes="72px"
-        />
-        <p class="statement__name">{siteConfig.owner.name}</p>
-        <p class="statement__role">{meta.jobTitle}</p>
-      </div>
     </div>
   </div>
 </section>
@@ -50,7 +36,7 @@ const textId = 'statement-text';
   }
 
   .statement__text {
-    margin: 0 auto clamp(2rem, 1.5rem + 2vw, 3.25rem);
+    margin: 0 auto;
     max-width: 30em;
     font-family: var(--font-display);
     font-size: clamp(1.5rem, 1.1rem + 1.9vw, 2.875rem);
@@ -63,28 +49,5 @@ const textId = 'statement-text';
 
   .statement__highlight {
     color: var(--color-statement-accent);
-  }
-
-  .statement__panel :global(.statement__photo) {
-    width: 72px;
-    height: 72px;
-    margin: 0 auto 14px;
-    border-radius: 50%;
-    object-fit: cover;
-  }
-
-  .statement__name {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: var(--fw-semibold);
-    line-height: 1.3;
-    color: var(--color-on-statement);
-  }
-
-  .statement__role {
-    margin: 2px 0 0;
-    font-size: var(--fs-small);
-    color: var(--color-on-statement-muted);
   }
 </style>

@@ -92,7 +92,6 @@
   --color-danger: var(--palette-red-400);
   --color-statement: var(--palette-gray-800);
   --color-on-statement: var(--palette-white);
-  --color-on-statement-muted: var(--palette-gray-650);
   --color-statement-accent: var(--palette-green-200);
 
   --activity-0: #161b22;

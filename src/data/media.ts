@@ -1,5 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import profile from '@/assets/images/profile.webp';
 import reportAutomation from '@/assets/images/projects/report-automation.webp';
 import serviceApi from '@/assets/images/projects/service-api.webp';
 import vulnerabilityScanner from '@/assets/images/projects/vulnerability-scanner.webp';
@@ -15,7 +14,6 @@ const projects: Record<string, ImageMetadata> = {
 const testimonials: Record<string, ImageMetadata> = {};
 
 export const media = {
-  profile,
   projects,
   testimonials,
 };

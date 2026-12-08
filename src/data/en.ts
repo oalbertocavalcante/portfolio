@@ -54,7 +54,6 @@ export const en = {
     contactLabel: 'Start a conversation',
     projectsLabel: 'View projects',
     resumeLabel: 'Download resume',
-    imageAlt: 'Photo of Alberto Cavalcante',
     socialLabel: 'Social networks',
   },
   stats: [
@@ -64,9 +63,9 @@ export const en = {
     { value: '25', suffix: '+', label: 'Technologies\nin use' },
   ],
   statement: {
-    lead: 'Reliable software is the result of simple, documented and tested decisions.',
-    highlight: 'That is the standard applied to every architecture, code review and delivery,',
-    closing: 'from the first commit to running in production.',
+    lead: 'Reliable software is built on simple decisions that are documented and tested.',
+    highlight: 'That standard guides the planning, review and delivery of every project,',
+    closing: 'from day one until the system is up and running in your business.',
   },
   highlights: {
     title: 'The standard of every delivery',

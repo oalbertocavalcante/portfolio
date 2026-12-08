@@ -53,7 +53,6 @@ export interface HeroContent {
   contactLabel: string;
   projectsLabel: string;
   resumeLabel: string;
-  imageAlt: string;
   socialLabel: string;
 }
 

@@ -54,7 +54,6 @@ export const pt = {
     contactLabel: 'Iniciar uma conversa',
     projectsLabel: 'Ver projetos',
     resumeLabel: 'Baixar currículo',
-    imageAlt: 'Foto de Alberto Cavalcante',
     socialLabel: 'Redes sociais',
   },
   stats: [
@@ -64,9 +63,9 @@ export const pt = {
     { value: '25', suffix: '+', label: 'Tecnologias\nem uso' },
   ],
   statement: {
-    lead: 'Software confiável é resultado de decisões simples, documentadas e testadas.',
-    highlight: 'Esse é o critério aplicado a cada arquitetura, revisão de código e entrega,',
-    closing: 'do primeiro commit à operação em produção.',
+    lead: 'Um sistema confiável é resultado de decisões simples, documentadas e testadas.',
+    highlight: 'Esse é o padrão seguido no planejamento, na revisão e na entrega de cada projeto,',
+    closing: 'do primeiro dia até o sistema estar funcionando na sua empresa.',
   },
   highlights: {
     title: 'O padrão de cada entrega',

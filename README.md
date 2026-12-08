@@ -190,7 +190,7 @@ O workflow `.github/workflows/deploy.yml` roda a cada push e pull request na bra
 ├── public/                Arquivos servidos sem processamento
 ├── scripts/               Geração dos hashes de moderação e da prévia
 ├── src/
-│   ├── assets/images/     Foto e imagens dos projetos
+│   ├── assets/images/     Imagens dos projetos
 │   ├── components/
 │   │   ├── contact/       Formulário e dados de contato
 │   │   ├── layout/        Cabeçalho, rodapé e controles globais
