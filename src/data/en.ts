@@ -260,27 +260,55 @@ export const en = {
   },
   skills: {
     title: 'Technical skills',
-    description: 'Tools used every day to design, build and operate software.',
+    description: 'Tools used every day to create, publish and maintain websites and software.',
     stripLabel: 'Technologies used in the projects',
     groups: [
       {
-        title: 'Languages',
+        title: 'Programming languages',
         items: [
           { name: 'Python', icon: 'devicon-plain:python' },
-          { name: 'TypeScript', icon: 'devicon-plain:typescript' },
           { name: 'JavaScript', icon: 'devicon-plain:javascript' },
+          { name: 'TypeScript', icon: 'devicon-plain:typescript' },
+          { name: 'Java', icon: 'devicon-plain:java' },
+          { name: 'C', icon: 'devicon-plain:c' },
         ],
       },
       {
-        title: 'Applications and data',
+        title: 'Websites and applications',
         items: [
+          { name: 'HTML', icon: 'devicon-plain:html5' },
+          { name: 'CSS', icon: 'devicon-plain:css3' },
           { name: 'React', icon: 'devicon:react' },
+          { name: 'Next.js', icon: 'devicon-plain:nextjs' },
           { name: 'Node.js', icon: 'devicon-plain:nodejs' },
-          { name: 'PostgreSQL', icon: 'devicon-plain:postgresql' },
+          { name: 'FastAPI', icon: 'devicon-plain:fastapi' },
+          { name: 'WordPress', icon: 'devicon-plain:wordpress' },
         ],
       },
       {
-        title: 'Infrastructure and delivery',
+        title: 'Data and automation',
+        items: [
+          { name: 'SQL', icon: 'bi:database' },
+          { name: 'PostgreSQL', icon: 'devicon-plain:postgresql' },
+          { name: 'Excel', icon: 'bi:file-earmark-excel' },
+          { name: 'Power BI', icon: 'bi:bar-chart-line' },
+          { name: 'Power Apps', icon: 'bi:microsoft' },
+          { name: 'Power Automate', icon: 'bi:lightning-charge' },
+          { name: 'n8n', icon: 'devicon:n8n' },
+          { name: 'VBA', icon: 'bi:braces' },
+        ],
+      },
+      {
+        title: 'Design',
+        items: [
+          { name: 'Figma', icon: 'devicon-plain:figma' },
+          { name: 'Photoshop', icon: 'devicon-plain:photoshop' },
+          { name: 'Illustrator', icon: 'devicon-plain:illustrator' },
+          { name: 'Framer', icon: 'devicon:framermotion' },
+        ],
+      },
+      {
+        title: 'Infrastructure and publishing',
         items: [
           { name: 'Docker', icon: 'devicon-plain:docker' },
           { name: 'Linux', icon: 'devicon-plain:linux' },
