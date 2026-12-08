@@ -215,15 +215,46 @@ export const en = {
     experience: {
       title: 'Career',
       items: [
-        { period: '2025 - Present', title: 'Software engineer', place: 'Company, Brasília' },
-        { period: '2023 - 2025', title: 'Software developer', place: 'Company, Brasília' },
+        {
+          period: '2026 - Present',
+          title: 'Data analysis',
+          place: 'National Confederation of Industry (CNI)',
+        },
+        {
+          period: '2026 - Present',
+          title: 'Operations manager and cybersecurity instructor',
+          place: 'UnBreakable, University of Brasília cybersecurity group',
+        },
+        {
+          period: '2025 - Present',
+          title: 'People management lead and web developer',
+          place: 'EngNet Consultoria',
+        },
+        {
+          period: '2025 - 2026',
+          title: 'Management systems for embassies and consulates',
+          place: 'Brazilian Ministry of Foreign Affairs',
+        },
+        {
+          period: '2020 - 2025',
+          title: 'Websites, automation and marketing for small and medium-sized businesses',
+          place: 'Freelance',
+        },
       ],
     },
     education: {
-      title: 'Education and certifications',
+      title: 'Education',
       items: [
-        { title: 'Computer Science', place: 'University of Brasília' },
-        { period: '2024', title: 'Security certification', place: 'Certification body' },
+        {
+          period: '2023 - 2028',
+          title: "Bachelor's degree in Software Engineering",
+          place: 'University of Brasília (UnB)',
+        },
+        {
+          period: '2023 - 2025',
+          title: 'Technologist degree in Systems Analysis and Development',
+          place: 'IESB',
+        },
       ],
     },
   },

@@ -218,15 +218,46 @@ export const pt = {
     experience: {
       title: 'Trajetória',
       items: [
-        { period: '2025 - Atual', title: 'Engenheiro de software', place: 'Empresa, Brasília' },
-        { period: '2023 - 2025', title: 'Desenvolvedor de software', place: 'Empresa, Brasília' },
+        {
+          period: '2026 - Atual',
+          title: 'Análise de dados',
+          place: 'Confederação Nacional da Indústria (CNI)',
+        },
+        {
+          period: '2026 - Atual',
+          title: 'Gerente operacional e instrutor de cibersegurança',
+          place: 'UnBreakable, grupo de cibersegurança da UnB',
+        },
+        {
+          period: '2025 - Atual',
+          title: 'Líder de gestão de pessoas e desenvolvedor web',
+          place: 'EngNet Consultoria',
+        },
+        {
+          period: '2025 - 2026',
+          title: 'Sistemas de gestão para embaixadas e consulados',
+          place: 'Ministério das Relações Exteriores',
+        },
+        {
+          period: '2020 - 2025',
+          title: 'Sites, automação e marketing para pequenas e médias empresas',
+          place: 'Autônomo',
+        },
       ],
     },
     education: {
-      title: 'Formação e certificações',
+      title: 'Formação',
       items: [
-        { title: 'Computação', place: 'Universidade de Brasília' },
-        { period: '2024', title: 'Certificação em segurança', place: 'Instituição certificadora' },
+        {
+          period: '2023 - 2028',
+          title: 'Bacharelado em Engenharia de Software',
+          place: 'Universidade de Brasília (UnB)',
+        },
+        {
+          period: '2023 - 2025',
+          title: 'Tecnólogo em Análise e Desenvolvimento de Sistemas',
+          place: 'IESB',
+        },
       ],
     },
   },
