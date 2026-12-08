@@ -2,10 +2,10 @@ import type { SiteContent } from './types';
 
 export const en = {
   meta: {
-    title: 'Alberto Cavalcante | Software Engineering',
+    title: 'Alberto Cavalcante | Websites and software for businesses',
     description:
-      'Alberto Cavalcante, software engineer: architecture, back-end and security for systems that need to grow without losing reliability.',
-    jobTitle: 'Software Engineer',
+      'Alberto Cavalcante builds websites and software for small and medium-sized businesses: more customers, less manual work and protected data.',
+    jobTitle: 'Website and software developer',
   },
   ui: {
     skipToContent: 'Skip to content',

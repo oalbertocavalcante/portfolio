@@ -2,10 +2,10 @@ import type { SiteContent } from './types';
 
 export const pt = {
   meta: {
-    title: 'Alberto Cavalcante | Engenharia de Software',
+    title: 'Alberto Cavalcante | Sites e sistemas para empresas',
     description:
-      'Alberto Cavalcante, engenheiro de software: arquitetura, back-end e segurança para sistemas que precisam crescer sem perder confiabilidade.',
-    jobTitle: 'Engenheiro de Software',
+      'Alberto Cavalcante cria sites e sistemas para pequenas e médias empresas: mais clientes, menos trabalho manual e dados protegidos.',
+    jobTitle: 'Desenvolvedor de sites e sistemas',
   },
   ui: {
     skipToContent: 'Pular para o conteúdo',
