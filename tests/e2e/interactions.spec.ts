@@ -40,6 +40,7 @@ for (const reducedMotion of [true, false]) {
   }) => {
     await openPage(page, pages.pt, { reducedMotion });
     const grid = page.locator('[data-activity-grid]');
+    await grid.scrollIntoViewIfNeeded();
     await expect(grid).toBeVisible();
     await expect
       .poll(
