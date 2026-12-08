@@ -45,10 +45,12 @@ export const pt = {
     ctaSection: 'contact',
   },
   hero: {
-    eyebrow: 'Alberto Cavalcante, engenheiro de software',
-    title: 'Engenharia de software feita para durar.',
+    title: {
+      lead: 'Sites e sistemas que',
+      endings: ['atraem mais clientes', 'poupam seu tempo', 'protegem seus dados'],
+    },
     description:
-      'Arquitetura, back-end e segurança para sistemas que precisam crescer sem perder confiabilidade.',
+      'Para pequenas e médias empresas que querem crescer sem se preocupar com tecnologia.',
     contactLabel: 'Iniciar uma conversa',
     projectsLabel: 'Ver projetos',
     resumeLabel: 'Baixar currículo',

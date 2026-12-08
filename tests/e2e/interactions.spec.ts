@@ -61,6 +61,59 @@ for (const reducedMotion of [true, false]) {
   });
 }
 
+for (const [locale, path] of Object.entries(pages)) {
+  test(`título ${locale} alterna os finais sem mover o layout e com nome acessível fixo`, async ({
+    page,
+  }) => {
+    await page.clock.install();
+    await openPage(page, path, { reducedMotion: false });
+    const title = page.locator('#hero-title');
+    const endings = (await title.locator('.hero__title-ending').allTextContents()).map((text) =>
+      text.trim(),
+    );
+    expect(endings.length).toBeGreaterThan(1);
+
+    const fullTitle = (await title.locator('.visually-hidden').textContent()) ?? '';
+    await expect(title).toHaveAccessibleName(fullTitle);
+    for (const ending of endings) expect(fullTitle).toContain(ending.replace(/\.$/, ''));
+
+    const active = title.locator('.hero__title-ending.is-active');
+    await expect(active).toHaveCount(1);
+    await expect(active).toHaveText(endings[0] ?? '');
+    const before = await title.boundingBox();
+
+    await page.clock.runFor(3500);
+    await expect(active).toHaveCount(1);
+    await expect(active).toHaveText(endings[1] ?? '');
+    expect(await title.boundingBox()).toEqual(before);
+  });
+}
+
+for (const [locale, path] of Object.entries(pages)) {
+  test(`finais do título ${locale} ocupam o mesmo número de linhas`, async ({ page }) => {
+    await openPage(page, path);
+    await page.evaluate(() => document.fonts.ready);
+    const lines = await page
+      .locator('#hero-title .hero__title-ending')
+      .evaluateAll((endings) =>
+        endings.map((ending) =>
+          Math.round(
+            ending.getBoundingClientRect().height / parseFloat(getComputedStyle(ending).lineHeight),
+          ),
+        ),
+      );
+    expect(new Set(lines).size).toBe(1);
+  });
+}
+
+test('título fica parado com movimento reduzido', async ({ page }) => {
+  await page.clock.install();
+  await openPage(page, pages.pt);
+  const first = await page.locator('#hero-title .hero__title-ending').first().textContent();
+  await page.clock.runFor(15_000);
+  await expect(page.locator('#hero-title .hero__title-ending.is-active')).toHaveText(first ?? '');
+});
+
 test('contadores exibem os valores finais', async ({ page }) => {
   await openPage(page, pages.pt);
   const counters = page.locator('[data-stat-counter]');

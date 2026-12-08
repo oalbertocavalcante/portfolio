@@ -42,9 +42,13 @@ export interface HeaderContent {
   ctaSection: SectionKey;
 }
 
+export interface HeroTitle {
+  lead: string;
+  endings: [string, ...string[]];
+}
+
 export interface HeroContent {
-  eyebrow: string;
-  title: string;
+  title: HeroTitle;
   description: string;
   contactLabel: string;
   projectsLabel: string;

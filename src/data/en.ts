@@ -45,10 +45,12 @@ export const en = {
     ctaSection: 'contact',
   },
   hero: {
-    eyebrow: 'Alberto Cavalcante, software engineer',
-    title: 'Software engineering built to last.',
+    title: {
+      lead: 'Websites and software that',
+      endings: ['win customers', 'save you time', 'guard your data'],
+    },
     description:
-      'Architecture, back-end and security for systems that need to grow without losing reliability.',
+      'For small and medium-sized businesses that want to grow without worrying about technology.',
     contactLabel: 'Start a conversation',
     projectsLabel: 'View projects',
     resumeLabel: 'Download resume',
