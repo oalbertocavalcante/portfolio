@@ -58,10 +58,10 @@ export const en = {
     socialLabel: 'Social networks',
   },
   stats: [
-    { value: '3', label: 'Years of\npractice' },
-    { value: '20', suffix: '+', label: 'Projects\ndelivered' },
-    { value: '10', suffix: '+', label: 'Technologies\nin use' },
-    { value: '5', label: 'Earned\ncertifications' },
+    { value: '25', suffix: '+', label: 'Businesses\nserved' },
+    { value: '40', suffix: '+', label: 'Projects\ndelivered' },
+    { value: '6', label: 'Years of\nexperience' },
+    { value: '25', suffix: '+', label: 'Technologies\nin use' },
   ],
   statement: {
     lead: 'Reliable software is the result of simple, documented and tested decisions.',

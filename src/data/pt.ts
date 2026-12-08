@@ -58,10 +58,10 @@ export const pt = {
     socialLabel: 'Redes sociais',
   },
   stats: [
-    { value: '3', label: 'Anos de\natuação' },
-    { value: '20', suffix: '+', label: 'Projetos\nentregues' },
-    { value: '10', suffix: '+', label: 'Tecnologias\nem uso' },
-    { value: '5', label: 'Certificações\nobtidas' },
+    { value: '25', suffix: '+', label: 'Empresas\natendidas' },
+    { value: '40', suffix: '+', label: 'Projetos\nentregues' },
+    { value: '6', label: 'Anos de\nexperiência' },
+    { value: '25', suffix: '+', label: 'Tecnologias\nem uso' },
   ],
   statement: {
     lead: 'Software confiável é resultado de decisões simples, documentadas e testadas.',
